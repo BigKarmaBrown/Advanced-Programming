@@ -12,3 +12,9 @@ bool NightCycle::calcDay(NightCycle* cycle)
 		return true;
 	}
 }
+NightCycle NightCycle::operator+(int value)
+{
+	NightCycle temp = *this;
+	night++;
+	return temp;
+}

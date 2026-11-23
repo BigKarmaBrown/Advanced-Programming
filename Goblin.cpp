@@ -1,6 +1,7 @@
 #pragma once
+//#include "Goblin.h"
+#include "NightCycle.h"
 #include "Goblin.h"
-//#include "NightCycle.h"
 Goblin::Goblin()
 {
 	health = 100;

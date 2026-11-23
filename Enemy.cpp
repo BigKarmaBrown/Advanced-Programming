@@ -11,7 +11,8 @@ using namespace std;
 
 void Enemy::chargeAttack(NightCycle* cycle)
 {
-	cycle++;
+	*cycle = *cycle + 1;
+
 	cout << "Enemy charged an attack! " << endl;
 	//Altering the objects data as if it was a variable
 	// using redefined operators. 

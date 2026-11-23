@@ -1,5 +1,6 @@
 #pragma once
-class NightCycle;// "NightCycle.h"
+class NightCycle; 
+//#include "NightCycle.h"
 //#include "GameState.h"
 class Player;
 class GameState;

@@ -2,7 +2,6 @@
 using namespace std;
 #include <iostream>
 
-
 class NightCycle
 {
 protected:
@@ -10,11 +9,7 @@ protected:
 public:
 	NightCycle(int night = 0) : night(night){}
 
-	NightCycle operator+(int) {
-		NightCycle temp = *this;
-		night++;
-		return temp;
-	}
+	NightCycle operator+(int value);
 	//Within the class stating that if objects have a specified operator, 
 	// which data to change. 
 	// The object itself is passed in through the parameter. 
