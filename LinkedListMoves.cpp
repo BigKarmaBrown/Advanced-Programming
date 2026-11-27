@@ -63,3 +63,15 @@ Link* LinkedListMoves::Delete(int key) {
 
     return current;
 }
+
+int LinkedListMoves::Length()
+{
+    int count = 0;
+    Link* current = first;
+    while (current != NULL)
+    {
+        count++;
+        current = current->next;
+    }
+    return count;
+}

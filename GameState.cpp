@@ -35,6 +35,7 @@ GameState::battleResult GameState::GameStart(Player* player, Enemy* enemy, GameS
 	enemy->displayPicture();
 	while (true){
 		if (playerRanBool == true) {
+			player->RunCount++;
 			return battleResult::playerRan;
 		}
 		
@@ -180,23 +181,28 @@ void GameState::displayDead(Player* player)
 	 cout << "-------------------------------------------------------- Battle History ------------------------------------------------" << endl;
 	 cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 
-	 //while (moves->battleHistory->Size() > 0) {
+	 while (moves->Length() > 0) {
 	
-		// BattleMove* move = moves->battleHistory->Remove();
-	 //
-		// cout << "Turn Number: " << move->turnNum << endl;
-		// cout << endl;
-		//cout << "Person: " << move->person << endl;
-		//cout << "Move: " << move->move << endl;
-		// if (move->damage > 0) {
-		//cout << "Damage: " << move->damage << endl;
-		// }
-		// cout << endl << endl;
 
-	 //delete move;
+		 Link* current = moves->first;
+		 battleMove* move = current->data;
+	 
+		 cout << "Turn Number: " << move->turnNum << endl;
+		 cout << endl;
+		cout << "Person: " << move->person << endl;
+		cout << "Move: " << move->move << endl;
+		 if (move->damage > 0) {
+		cout << "Damage: " << move->damage << endl;
+		 }
+		 cout << endl << endl;
 
 
-	 //}
+		 delete move;
+		 Link* deletedLink = moves->Delete(current->data->turnNum);
+		 delete deletedLink;
+
+
+	 }
 	
 	
  }

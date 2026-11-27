@@ -58,8 +58,11 @@ void Dragon::displayPicture()
     cout << "                                _-~-__   ~)  \\\--______________--~~" << endl;
     cout << "                              //.-~~~-~_--~- |-------~~~~~~~~ " << endl;
     cout << "                                     //.-~~~--\\\"" << endl;
+    cout << "-------------------------------------------------------- Dragons Stats -------------------------------------------------" << endl;
+
     cout << "Health: " << health << endl;
     cout << "Damage: " << damage << endl;
+    cout << endl << endl << endl;
 }
 
 string Dragon::displayName()

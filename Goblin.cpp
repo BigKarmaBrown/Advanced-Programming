@@ -52,6 +52,9 @@ void Goblin::displayPicture()
 	cout << "         ___\\\ \\\|--|/ /___" << endl;
 	cout << "       /`    \\\      /    `\\\" "<< endl;
 	cout << "      /       '----'       \\\" "<< endl;
+	cout << "-------------------------------------------------------- Goblins Stats -------------------------------------------------" << endl;
+
+
 	cout << "Health: " << health << endl;
 	cout << "Damage: " << damage << endl;
 	cout << endl << endl << endl;

@@ -24,10 +24,44 @@ void const Player::run(Player* player, GameState* gameState)
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 }
 
-float Player::brace(Enemy* enemy)
+float Player::brace(Player* player, Enemy* enemy)
 {
-	float bracedDamage = enemy->damage / 2;
-	return bracedDamage;
+	srand(static_cast<unsigned int>(time(0)));
+	int randomNumber = rand() % 3 + 1;
+
+	switch (randomNumber) {
+		case 1: 
+		{
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+			cout << "-------------------------------------------- You Braced Half the damage ------------------------------------------------" << endl;
+			cout << "------------------------------------------------------ + 5 Health ------------------------------------------------------" << endl;
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+			player->health += 5;
+			float bracedDamage = enemy->damage / 2;
+			return bracedDamage;
+		
+		}
+		case 2:
+		{
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+			cout << "-------------------------------------------- You Braced All the damage -------------------------------------------------" << endl;
+			cout << "----------------------------------------------------- + 15 Health ------------------------------------------------------" << endl;
+			player->health += 15;
+			return 0;
+		}
+		case 3:
+		{
+			return enemy->damage;
+		}
+		default: 
+		{
+			cout << "Default case" << endl;
+			return 0;
+		}
+			
+	}
+
+	
 }
 
 GameState::battleResult Player::takeTurn(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves)

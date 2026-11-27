@@ -4,7 +4,7 @@ using namespace std;
 #include <iostream>
 //#include <cctype>
 
-void Menu::StartMenu(Player*& player, Enemy*& enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves)
+void Menu::StartMenu(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree)
 {
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -30,12 +30,14 @@ void Menu::StartMenu(Player*& player, Enemy*& enemy, GameState* gameState, Night
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	system("Pause");
-	characterSelection(player,enemy, gameState, cycle, moves);
+	characterSelection(player,enemy, gameState, cycle, moves, tree);
 
 }
 
-void Menu::characterSelection(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves)
+void Menu::characterSelection(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree)
 {//This pointer can be passed into a function which can modify its value.  
+	while (true) 
+	{
 	string choice;
 	system("CLS");
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -67,117 +69,278 @@ void Menu::characterSelection(Player* player, Enemy* enemy, GameState* gameState
 		//Pointer retains name and has its data changed.
 		cout << "----------------------------------------------- Barbarian  Selected ----------------------------------------------------" << endl;
 		system("pause");
-		chooseOpponent(player, enemy, gameState, cycle, moves);
+		chooseOpponent(player, enemy, gameState, cycle, moves, tree);
 	}
 	else if (choice == "2" || choice == "Wiz" || choice == "Wizard" || choice == "2: Wizard" || choice == "wiz" || choice == "wizard")
 	{
 		player = new Wizard();
 		cout << "-------------------------------------------------- Wizard  Selected ----------------------------------------------------" << endl;
 		system("pause");
-		chooseOpponent(player, enemy, gameState, cycle, moves);
+		chooseOpponent(player, enemy, gameState, cycle, moves, tree);
 	}
 	else if (choice == "3" || choice == "Archer" || choice == "Arch" || choice == "3: Archer" || choice == "archer" || choice == "arch")
 	{
 		player = new Archer();
 		cout << "-------------------------------------------------- Archer  Selected ----------------------------------------------------" << endl;
 		system("pause");
-		chooseOpponent(player, enemy, gameState, cycle, moves);
+		chooseOpponent(player, enemy, gameState, cycle, moves, tree);
 	}
 	else {
 		cout << "Invalid Input, Please try again!" << endl;
-		return;
+		system("Pause");
+		cin.clear();
+		system("CLS");
+
 	}
+	}
+	
 }
 
-void Menu::chooseOpponent(Player* player, Enemy* enemy, GameState*& gameState, NightCycle* cycle, LinkedListMoves* moves)
+void Menu::chooseOpponent(Player* player, Enemy* enemy, GameState*& gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree)
 {
 	system("CLS");
-	delete gameState;
-	player->health = player->maxHealth;
-	gameState = new GameState(moves);
-	if (gameState->playerRanBool == true) {
-			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		cout << "--------------------------------------------------- Ran Succesfully ----------------------------------------------------" << endl;
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		system("Pause");
-	}
-	string choice;
-	
-	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	cout << "-------------------------------------------------- ENEMY SELECTION -----------------------------------------------------" << endl;
-	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	cout << "-------------------------------------------------- 1: Goblin -----------------------------------------------------------" << endl;
-	cout << "-------------------------------------------------- 2: Dragon -----------------------------------------------------------" << endl;
-	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	cout << "-------------------------------------------------- 3: Return -----------------------------------------------------------" << endl;
-	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	
-	
-	
-	
+	while (true) {
+		tree->root = tree->deleteNode(tree->root, tree->root->data);
 
-	cin >> choice;
-	if (choice == "QUIT" || choice == "Quit" || choice == "3" || choice == "3: Quit")
-	{
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		cout << "-------------------------------------------------- returning -----------------------------------------------------------" << endl;
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		system("pause");
-		delete player;
-		system("CLS");
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		cout << "----------------------------------------------- Player deleted ---------------------------------------------------------" << endl;
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		system("pause");
-		return;
-	}
-	else if (choice == "1" || choice == "Goblin" || choice == "goblin" || choice == "Gob" || choice == "gob") {
-		enemy = new Goblin();
-		cycle = new NightCycle();
-		cout << "-------------------------------------------------- Goblin  Selected ----------------------------------------------------" << endl;
-		gameState->playerRanBool = false;
-		system("pause");
-		
-		GameState::battleResult result = gameState->GameStart(player, enemy, gameState, cycle, moves);
-		if (result == GameState::battleResult::playerRan || result == GameState::battleResult::playerLose || result == GameState::battleResult::playerWin)
-		{
-			delete enemy;
-			enemy = nullptr;
-			//Free the allocated memory using the keyword delete. 
-			// Set the pointer to null to avoid dangling pointers.
-			chooseOpponent(player, enemy, gameState, cycle, moves);
-			return;
+		delete gameState;
+		player->health = player->maxHealth;
+		gameState = new GameState(moves);
+		if (gameState->playerRanBool == true) {
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+			cout << "--------------------------------------------------- Ran Succesfully ----------------------------------------------------" << endl;
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+			system("Pause");
 		}
-	
-	}
-	else if (choice == "2" || choice == "Dragon" || choice == "dragon" || choice == "Drag" || choice == "drag") {
-		enemy = new Dragon();
-		cycle = new NightCycle();
-		gameState->playerRanBool = false;
-		cout << "-------------------------------------------------- Dragon  Selected ----------------------------------------------------" << endl;
-		system("pause");
-		GameState::battleResult result = gameState->GameStart(player, enemy, gameState, cycle, moves);
-		if (result == GameState::battleResult::playerRan || result == GameState::battleResult::playerLose || result == GameState::battleResult::playerWin)
-		{
-			delete enemy;
-			enemy = nullptr;
-			chooseOpponent(player, enemy, gameState, cycle, moves);
-			return;
-		}
-	
+		string choice;
+		static int goblinsKilled = 0;
+		static int dragonsKilled = 0;
+
+		if (goblinsKilled >= 6 && dragonsKilled >= 6 ) {
 			
-		
-	}
-	
-	else {
-		cout << "Invalid Input, Please try again!" << endl;
-		return;
+
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+			cout << "------------------------------------------------- ALL ENEMIES FOUGHT ---------------------------------------------------" << endl;
+			cout << "-------------------------------------------------- CONGRATULATIONS -----------------------------------------------------" << endl;
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+
+			if (player->RunCount > 2) {
+				cout << endl << "Try not to run away as much next time" << endl;
+			}
+
+			system("Pause");
+			return;
+		}
+
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "-------------------------------------------------- ENEMY SELECTION -----------------------------------------------------" << endl;
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "-------------------------------------------------- 1: Goblin -----------------------------------------------------------" << endl;
+		cout << "-------------------------------------------------- 2: Dragon -----------------------------------------------------------" << endl;
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "-------------------------------------------------- 3: Return -----------------------------------------------------------" << endl;
+
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+
+
+
+
+
+		cin >> choice;
+		if (choice == "QUIT" || choice == "Quit" || choice == "3" || choice == "3: Quit")
+		{
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+			cout << "-------------------------------------------------- returning -----------------------------------------------------------" << endl;
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+			system("pause");
+			delete player;
+			system("CLS");
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+			cout << "----------------------------------------------- Player deleted ---------------------------------------------------------" << endl;
+			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+			system("pause");
+			return;
+		}
+		else if (choice == "1" || choice == "Goblin" || choice == "goblin" || choice == "Gob" || choice == "gob") {
+
+			if (goblinsKilled >= 6)
+			{
+				cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+				cout << "-------------------------------------------- All Goblins Defeated ------------------------------------------------------" << endl;
+				cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+				return;
+			}
+			else {
+				cout << "Goblins killed: " << goblinsKilled << endl;
+				system("pause");
+				switch (goblinsKilled) {
+				case 0: {
+					//cout << "Case 0" << endl;
+					Node* foundNode = tree->Find(1);
+					enemy = foundNode->enemy;
+					break;
+				}
+
+				case 1: {
+					//	cout << "Case 1" << endl;
+					Node* foundNode = tree->Find(1);
+					enemy = foundNode->enemy;
+					break;
+				}
+
+				case 2: {
+					Node* foundNode = tree->Find(2);
+					//cout << "Case 2" << endl;
+					enemy = foundNode->enemy;
+					break;
+				}
+
+				case 3: {
+					Node* foundNode = tree->Find(3);
+					//cout << "Case 3" << endl;
+					enemy = foundNode->enemy;
+					break;
+				}
+
+				case 4: {
+
+					Node* foundNode = tree->Find(4);
+					//cout << "Case 4" << endl;
+					enemy = foundNode->enemy;
+					break;
+				}
+				case 5: {
+					Node* foundNode = tree->Find(5);
+					enemy = foundNode->enemy;
+					//cout << "Case 5" << endl;
+					break;
+				}
+
+				default: {
+					//cout << "Default" << endl;
+					cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+					cout << "-------------------------------------------- All Goblins Defeated ------------------------------------------------------" << endl;
+					cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+					return;
+				}
+
+				}
+				//cout << enemy;
+				//system("Pause");
+
+
+					//new Goblin();
+				cycle = new NightCycle();
+				cout << "-------------------------------------------------- Goblin  Selected ----------------------------------------------------" << endl;
+				gameState->playerRanBool = false;
+				system("pause");
+
+				GameState::battleResult result = gameState->GameStart(player, enemy, gameState, cycle, moves);
+				if (result == GameState::battleResult::playerRan || result == GameState::battleResult::playerLose || result == GameState::battleResult::playerWin)
+				{
+
+					//delete enemy;
+					//enemy = nullptr;
+					//Free the allocated memory using the keyword delete. 
+					goblinsKilled++;
+					// Set the pointer to null to avoid dangling pointers.
+					chooseOpponent(player, enemy, gameState, cycle, moves, tree);
+					return;
+				}
+			}
+
+
+		}
+		else if (choice == "2" || choice == "Dragon" || choice == "dragon" || choice == "Drag" || choice == "drag") {
+			if (dragonsKilled >= 6)
+			{
+				cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+				cout << "-------------------------------------------- All Dragons Defeated ------------------------------------------------------" << endl;
+				cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+				return;
+			}
+
+			switch (dragonsKilled) {
+			case 0: {
+				//cout << "Case 0" << endl;
+				Node* foundNode = tree->Find(6);
+				enemy = foundNode->enemy;
+				break;
+			}
+
+			case 1: {
+				//	cout << "Case 1" << endl;
+				Node* foundNode = tree->Find(7);
+				enemy = foundNode->enemy;
+				break;
+			}
+
+			case 2: {
+				Node* foundNode = tree->Find(8);
+				//cout << "Case 2" << endl;
+				enemy = foundNode->enemy;
+				break;
+			}
+
+			case 3: {
+				Node* foundNode = tree->Find(9);
+				//cout << "Case 3" << endl;
+				enemy = foundNode->enemy;
+				break;
+			}
+
+			case 4: {
+
+				Node* foundNode = tree->Find(10);
+				//cout << "Case 4" << endl;
+				enemy = foundNode->enemy;
+				break;
+			}
+			case 5: {
+				Node* foundNode = tree->Find(11);
+				enemy = foundNode->enemy;
+				//cout << "Case 5" << endl;
+				break;
+			}
+
+			default: {
+				//cout << "Default" << endl;
+				cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+				cout << "-------------------------------------------- All Goblins Defeated ------------------------------------------------------" << endl;
+				cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+				return;
+			}
+
+			}
+			cycle = new NightCycle();
+			gameState->playerRanBool = false;
+			cout << "-------------------------------------------------- Dragon  Selected ----------------------------------------------------" << endl;
+			system("pause");
+			GameState::battleResult result = gameState->GameStart(player, enemy, gameState, cycle, moves);
+			if (result == GameState::battleResult::playerRan || result == GameState::battleResult::playerLose || result == GameState::battleResult::playerWin)
+			{
+				delete enemy;
+				enemy = nullptr;
+				chooseOpponent(player, enemy, gameState, cycle, moves, tree);
+				return;
+			}
+
+
+
+		}
+
+		else {
+			cin.clear();
+
+			cout << "Invalid Input, Please try again!" << endl;
+			system("Pause");
+			system("CLS");
+		}
 	}
 }
 

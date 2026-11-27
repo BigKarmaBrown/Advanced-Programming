@@ -9,12 +9,13 @@ using namespace std;
 #include "Goblin.h"
 #include "GameState.h"
 #include "NightCycle.h"
+#include "Tree.h"
 
 
 class Menu
 {
 public:
-	void StartMenu(Player*& player, Enemy*& enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves);
-	void characterSelection(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle,  LinkedListMoves* moves);
-	void chooseOpponent(Player* player, Enemy* enemy, GameState*& gameState, NightCycle* cycle,  LinkedListMoves* moves);
+	void StartMenu(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree);
+	void characterSelection(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle,  LinkedListMoves* moves, Tree* tree);
+	void chooseOpponent(Player* player, Enemy* enemy, GameState*& gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree);
 };

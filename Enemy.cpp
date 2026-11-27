@@ -19,11 +19,53 @@ void Enemy::chargeAttack(NightCycle* cycle)
 	return;
 }
 
-float Enemy::brace(Player* player)
+void Enemy::heal(Enemy* enemy)
 {
+	srand(static_cast<unsigned int>(time(0)));
+	int randomNumber = rand() % 3 + 1;
+
+	switch (randomNumber) {
+	case 1:
+	{
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "--------------------------------------------- Enemy Healed for 5 health ------------------------------------------------" << endl;
+
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		enemy->health += 5;
+
+		return;
+
+	}
+	case 2:
+	{
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "--------------------------------------------- Enemy Healed for 10 health -----------------------------------------------" << endl;
+
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		enemy->health += 10;
+		return;
+
+	}
+	case 3:
+	{
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "--------------------------------------------- Enemy Tried To Heal But Failed -------------------------------------------" << endl;
+
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		return;
+	}
+	default:
+	{
+		cout << "Default case" << endl;
+		return ;
+	}
+
+	}
+
+
 	//float damageBraced = player->damage / 2;
-	cout << "Enemy braced for your hit! " << endl;
-	return 0;
+	//cout << "Enemy braced for your hit! " << endl;
+	return ;
 	
 }
 
@@ -36,7 +78,7 @@ void Enemy::taketurn(Enemy* enemy, Player* player,NightCycle* cycle, GameState* 
 	switch (randomNumber)
 	{
 	case 0: {
-		enemy->attack(enemy->damage, player, cycle);
+	//	enemy->attack(enemy->damage, player, cycle);
 		float damageTemp = enemy->attack(enemy->damage, player, cycle);
 		player->takeDamage(damageTemp);
 
@@ -66,9 +108,9 @@ void Enemy::taketurn(Enemy* enemy, Player* player,NightCycle* cycle, GameState* 
 		break;
 	}
 	case 2: {
-		brace(player);
+		heal(enemy);
 		battleMove* newMove = new battleMove{
-		 gameState->totalTurns + 1, enemy->displayName(), "Braced attack", 0
+		 gameState->totalTurns + 1, enemy->displayName(), "Healed Enemy", 0
 		};
 		Link* link = new Link(newMove);
 		moves->Insert(link);

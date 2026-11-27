@@ -21,14 +21,14 @@ protected:
 public:
 	virtual float attack(float damage, Player* player, NightCycle* cycle) = 0;
 	void chargeAttack(NightCycle* cycle);
-	static float brace(Player* player);
+	static void heal(Enemy* enemy);
 	void taketurn(Enemy* enemy, Player* player, NightCycle* cycle, GameState* gameState, LinkedListMoves* moves);
 	 void takeDamage(Player* player, float damage);
 	 virtual void displayPicture();
 	 virtual string displayName();
 	float health = 0;
 	float damage = 0;
-	float defense = 0;
+	
 	bool hitting = false;
 	 
 };

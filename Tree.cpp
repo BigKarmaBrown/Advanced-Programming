@@ -25,9 +25,9 @@ void Tree::DisplayInOrder(Node* localRoot) {
     }
 }
 
-void Tree::Insert( int data)
+void Tree::Insert( int data, Enemy* enemy)
 {
-    Node* nodeptr = new Node(data);
+    Node* nodeptr = new Node(data, enemy);
 
     if (root == nullptr) {
         root = nodeptr;
@@ -41,14 +41,14 @@ void Tree::Insert( int data)
             if (data < current->data) {
                 current  = current->leftChild;
                 if (current == 0) {
-                    parent->leftChild = new Node(data);
+                    parent->leftChild = new Node(data, enemy);
                     return;
                 }
             }
             else {
                 current = current->rightChild;
                 if (current == 0) {
-                    parent->rightChild = new Node( data);
+                    parent->rightChild = new Node( data, enemy);
                     return;
                 }
             }
@@ -58,8 +58,32 @@ void Tree::Insert( int data)
 
 
 }
-
-void Tree::displayRecentMoves()
+Node* Tree::deleteNode(Node* root, int id)
 {
-    
+    if (root == nullptr)
+        return nullptr;
+
+    if (id < root->data)
+        root->leftChild = deleteNode(root->leftChild, id);
+
+    else if (id > root->data)
+        root->rightChild = deleteNode(root->rightChild, id);
+
+    else
+    {
+        if (root->leftChild == nullptr)
+        {
+            Node* temp = root->rightChild;
+            delete root;
+            return temp;
+        }
+        else if (root->rightChild == nullptr)
+        {
+            Node* temp = root->leftChild;
+            delete root;
+            return temp;
+        }
+    }
+
+    return root;
 }

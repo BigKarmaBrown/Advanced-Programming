@@ -15,7 +15,7 @@ public:
 	int GetData();
 	Link(battleMove* data) : data(data), next(nullptr)
 	{
-		//this->data = new(battleMove);
+
 	};
 };
 
