@@ -1,34 +1,56 @@
 #pragma once
 class NightCycle; 
-//#include "NightCycle.h"
-//#include "GameState.h"
 class Player;
 class GameState;
-//class NightCycle;
 class LinkedListMoves;
-//#include "LinkedListMoves.h"
 using namespace std;
 #include <iostream>
+
+
+
 class Enemy
 {
 private:
+	Player* player;
+	GameState* gameState;
 	
+	LinkedListMoves* moves;
 	
-	//int range;
 protected:
-	//virtual string name;
-
+		Enemy* enemy;
+		NightCycle* cycle;
 public:
-	virtual float attack(float damage, Player* player, NightCycle* cycle) = 0;
-	void chargeAttack(NightCycle* cycle);
-	static void heal(Enemy* enemy);
-	void taketurn(Enemy* enemy, Player* player, NightCycle* cycle, GameState* gameState, LinkedListMoves* moves);
-	 void takeDamage(Player* player, float damage);
-	 virtual void displayPicture();
-	 virtual string displayName();
+	Enemy(Player* player, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves, Enemy* enemy) : player(player), gameState(gameState), cycle(cycle), moves(moves), enemy(enemy) {
+		this->player = player;
+		this->gameState = gameState;
+		this->cycle = cycle;
+		this->moves = moves;
+		this->enemy = enemy;
+	}
+
+
+	Enemy() {
+		this->player = player;
+		this->gameState = gameState;
+		this->cycle = cycle;
+		this->moves = moves;
+		this->enemy = enemy;
+	};
+
 	float health = 0;
 	float damage = 0;
-	
 	bool hitting = false;
 	 
+	virtual float attack(float damage) = 0;
+	void chargeAttack();
+	virtual void heal();
+	void taketurn();
+	 void takeDamage(float damage);
+	 virtual void displayPicture();
+	 virtual string displayName();
+
+	 virtual void setHealth(float health);
+
+	 void setHealth(int h);
+	 float getHealth() const;
 };

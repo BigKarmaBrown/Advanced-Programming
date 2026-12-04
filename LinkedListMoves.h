@@ -24,7 +24,9 @@ public:
 
 
     Link* first;
-    LinkedListMoves();
+    LinkedListMoves() {
+        first = nullptr;
+    }
     ~LinkedListMoves();
 
     bool IsEmpty();

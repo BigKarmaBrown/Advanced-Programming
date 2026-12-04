@@ -12,29 +12,40 @@ class LinkedListMoves;
 
 class GameState
 {
-private: 
-	
+private:
+	LinkedListMoves* moves;
+	Player* player;
+	Enemy* enemy;
+	//GameState* gameState;
+	NightCycle* cycle;
 public:
 	int totalTurns = 0;
 	bool playersTurn = false;
 	bool playerRanBool = false;
 
-enum battleResult{
+	enum battleResult {
 		playerWin, playerLose, playerRan, playerMidFight, playerNotInFight
 	};
 	static int AccountTurns;
 	//static data defined in a class
-	battleResult GameStart(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves);
-	void displayWinner(Player* player, Enemy* enemy, LinkedListMoves* moves);
-	//GameState(){};
+	battleResult GameStart();
+	void displayWinner();
+	GameState(Player* player, Enemy* enemy,  NightCycle* cycle, LinkedListMoves* moves): player(player), enemy(enemy),  cycle(cycle), moves(moves) {
+		this->player = player;
+		this->enemy = enemy;
+		
+		this->cycle = cycle;
+		this->moves = moves;
+		battleResult::playerNotInFight;
+
+	};;
 	//friend void displayDead(Player player);
-	void displayDead(Player* player);
+	void displayDead();
 	static void showTurn(int turn);
-	void DisplayBattleHistory(LinkedListMoves* moves);
+	void DisplayBattleHistory();
 	enum Move {
-		attack, heavyAttack, run, brace 
+		attack, heavyAttack, run, brace
 	};
 
-	GameState(LinkedListMoves* moves);
-	
 };
+	

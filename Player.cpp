@@ -1,10 +1,10 @@
 #include "Player.h"
 #include "Enemy.h"
-float Player::attack(Player* player, Enemy* enemy)
+float Player::attack()
 {
 	return damage;
 }
-float Player::attack(Player* player, Enemy* enemy, float Modifier)
+float Player::attack( float Modifier)
 {
 	return heavyDamage;
 }
@@ -15,7 +15,7 @@ void Player::takeDamage(float damage)
 	health = health - damage;
 }
 
-void const Player::run(Player* player, GameState* gameState)
+void const Player::run()
 {
 	health = maxHealth;
 	gameState->playerRanBool = true;
@@ -24,7 +24,7 @@ void const Player::run(Player* player, GameState* gameState)
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 }
 
-float Player::brace(Player* player, Enemy* enemy)
+float Player::brace()
 {
 	srand(static_cast<unsigned int>(time(0)));
 	int randomNumber = rand() % 3 + 1;
@@ -36,7 +36,8 @@ float Player::brace(Player* player, Enemy* enemy)
 			cout << "-------------------------------------------- You Braced Half the damage ------------------------------------------------" << endl;
 			cout << "------------------------------------------------------ + 5 Health ------------------------------------------------------" << endl;
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-			player->health += 5;
+			
+			health += 5;
 			float bracedDamage = enemy->damage / 2;
 			return bracedDamage;
 		
@@ -46,7 +47,7 @@ float Player::brace(Player* player, Enemy* enemy)
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 			cout << "-------------------------------------------- You Braced All the damage -------------------------------------------------" << endl;
 			cout << "----------------------------------------------------- + 15 Health ------------------------------------------------------" << endl;
-			player->health += 15;
+			health += 15;
 			return 0;
 		}
 		case 3:
@@ -64,8 +65,16 @@ float Player::brace(Player* player, Enemy* enemy)
 	
 }
 
-GameState::battleResult Player::takeTurn(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves)
+GameState::battleResult Player::takeTurn()
 {
 	return GameState::battleResult::playerMidFight;
 }
 
+void Player::setHealth(int h)
+{
+	health = h;
+}
+int Player::getHealth() const
+{
+	return health;
+}

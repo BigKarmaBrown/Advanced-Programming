@@ -4,7 +4,7 @@ using namespace std;
 #include <iostream>
 //#include <cctype>
 
-void Menu::StartMenu(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree)
+void Menu::StartMenu()
 {
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -30,11 +30,11 @@ void Menu::StartMenu(Player* player, Enemy* enemy, GameState* gameState, NightCy
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	system("Pause");
-	characterSelection(player,enemy, gameState, cycle, moves, tree);
+	characterSelection();
 
 }
 
-void Menu::characterSelection(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree)
+void Menu::characterSelection()
 {//This pointer can be passed into a function which can modify its value.  
 	while (true) 
 	{
@@ -69,21 +69,21 @@ void Menu::characterSelection(Player* player, Enemy* enemy, GameState* gameState
 		//Pointer retains name and has its data changed.
 		cout << "----------------------------------------------- Barbarian  Selected ----------------------------------------------------" << endl;
 		system("pause");
-		chooseOpponent(player, enemy, gameState, cycle, moves, tree);
+		chooseOpponent();
 	}
 	else if (choice == "2" || choice == "Wiz" || choice == "Wizard" || choice == "2: Wizard" || choice == "wiz" || choice == "wizard")
 	{
 		player = new Wizard();
 		cout << "-------------------------------------------------- Wizard  Selected ----------------------------------------------------" << endl;
 		system("pause");
-		chooseOpponent(player, enemy, gameState, cycle, moves, tree);
+		chooseOpponent();
 	}
 	else if (choice == "3" || choice == "Archer" || choice == "Arch" || choice == "3: Archer" || choice == "archer" || choice == "arch")
 	{
 		player = new Archer();
 		cout << "-------------------------------------------------- Archer  Selected ----------------------------------------------------" << endl;
 		system("pause");
-		chooseOpponent(player, enemy, gameState, cycle, moves, tree);
+		chooseOpponent();
 	}
 	else {
 		cout << "Invalid Input, Please try again!" << endl;
@@ -96,15 +96,15 @@ void Menu::characterSelection(Player* player, Enemy* enemy, GameState* gameState
 	
 }
 
-void Menu::chooseOpponent(Player* player, Enemy* enemy, GameState*& gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree)
+void Menu::chooseOpponent()
 {
 	system("CLS");
 	while (true) {
 		tree->root = tree->deleteNode(tree->root, tree->root->data);
-
+		
 		delete gameState;
 		player->health = player->maxHealth;
-		gameState = new GameState(moves);
+		//GameState* gameState = new GameState(player, enemy, gameState, cycle, moves);
 		if (gameState->playerRanBool == true) {
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 			cout << "--------------------------------------------------- Ran Succesfully ----------------------------------------------------" << endl;
@@ -240,7 +240,7 @@ void Menu::chooseOpponent(Player* player, Enemy* enemy, GameState*& gameState, N
 				gameState->playerRanBool = false;
 				system("pause");
 
-				GameState::battleResult result = gameState->GameStart(player, enemy, gameState, cycle, moves);
+				GameState::battleResult result = gameState->GameStart();
 				if (result == GameState::battleResult::playerRan || result == GameState::battleResult::playerLose || result == GameState::battleResult::playerWin)
 				{
 
@@ -249,7 +249,7 @@ void Menu::chooseOpponent(Player* player, Enemy* enemy, GameState*& gameState, N
 					//Free the allocated memory using the keyword delete. 
 					goblinsKilled++;
 					// Set the pointer to null to avoid dangling pointers.
-					chooseOpponent(player, enemy, gameState, cycle, moves, tree);
+					chooseOpponent();
 					return;
 				}
 			}
@@ -321,12 +321,12 @@ void Menu::chooseOpponent(Player* player, Enemy* enemy, GameState*& gameState, N
 			gameState->playerRanBool = false;
 			cout << "-------------------------------------------------- Dragon  Selected ----------------------------------------------------" << endl;
 			system("pause");
-			GameState::battleResult result = gameState->GameStart(player, enemy, gameState, cycle, moves);
+			GameState::battleResult result = gameState->GameStart();
 			if (result == GameState::battleResult::playerRan || result == GameState::battleResult::playerLose || result == GameState::battleResult::playerWin)
 			{
 				delete enemy;
 				enemy = nullptr;
-				chooseOpponent(player, enemy, gameState, cycle, moves, tree);
+				chooseOpponent();
 				return;
 			}
 

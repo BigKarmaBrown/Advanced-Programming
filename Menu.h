@@ -14,8 +14,26 @@ using namespace std;
 
 class Menu
 {
+private:
+	Player* player;
+	Enemy* enemy;
+	GameState* gameState;
+	NightCycle* cycle;
+	LinkedListMoves* moves;
+	Tree* tree;
 public:
-	void StartMenu(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree);
-	void characterSelection(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle,  LinkedListMoves* moves, Tree* tree);
-	void chooseOpponent(Player* player, Enemy* enemy, GameState*& gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree);
+	Menu(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree) : player(player), enemy(enemy), gameState(gameState), cycle(cycle), moves(moves), tree(tree)
+	{
+		this->player = player;
+		this->enemy = enemy;
+		this->gameState = gameState;
+		this->cycle = cycle;
+		this->moves = moves;
+		this->tree = tree;
+	}
+
+
+	void StartMenu();
+	void characterSelection();
+	void chooseOpponent();
 };

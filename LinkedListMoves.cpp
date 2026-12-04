@@ -1,10 +1,7 @@
 #include "LinkedListMoves.h"
 
 
-LinkedListMoves::LinkedListMoves() {
 
-    first = nullptr;
-}
 
 LinkedListMoves::~LinkedListMoves() {
 

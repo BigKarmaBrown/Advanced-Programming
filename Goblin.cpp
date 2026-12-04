@@ -11,7 +11,7 @@ Goblin::Goblin()
 Goblin::~Goblin()
 {
 }
-float Goblin::attack(float damage, Player* player, NightCycle* cycle) {
+float Goblin::attack(float damage) {
 	srand(time(0));
 	int randomNumber = rand() % 2 + 1;
 	float multiplier = 0;
@@ -41,6 +41,9 @@ float Goblin::attack(float damage, Player* player, NightCycle* cycle) {
 
 void Goblin::displayPicture()
 {
+
+#pragma warning(disable: 4129)
+	
 	cout << "             ,      ," << endl;
 	cout << "            /(.-""-.)\\\" " << endl;
 	cout << "        |\\\  \\\/      \\\/  /|" << endl;
@@ -65,4 +68,59 @@ void Goblin::displayPicture()
 string Goblin::displayName()
 {
 	return "Goblin";
+}
+
+void Goblin::setHealth(float health)
+{
+	health = health;
+}
+
+void Goblin::heal()
+{
+	srand(static_cast<unsigned int>(time(0)));
+	int randomNumber = rand() % 3 + 1;
+
+	switch (randomNumber) {
+	case 1:
+	{
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "--------------------------------------------- Enemy Healed for 5 health ------------------------------------------------" << endl;
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		float pe = getHealth();
+		enemy->health += 5;
+
+		return;
+
+	}
+	case 2:
+	{
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "--------------------------------------------- Enemy Healed for 10 health -----------------------------------------------" << endl;
+
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		enemy->health += 10;
+
+		return;
+
+	}
+	case 3:
+	{
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		cout << "--------------------------------------------- Enemy Tried To Heal But Failed -------------------------------------------" << endl;
+
+		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		return;
+	}
+	default:
+	{
+		cout << "Default case" << endl;
+		return;
+	}
+
+	}
+
+
+	//float damageBraced = player->damage / 2;
+	//cout << "Enemy braced for your hit! " << endl;
+	return;
 }

@@ -4,7 +4,7 @@ Wizard::~Wizard()
 {
 }
 
-float Wizard::attack(Player* player, Enemy* enemy)
+float Wizard::attack()
 {
 	//Using the same function name but passing different parameters, 
 	// gives separate implementations called via the parameters.
@@ -12,8 +12,8 @@ float Wizard::attack(Player* player, Enemy* enemy)
 	int randomNumber = rand() % 3 + 1;
 	if (randomNumber == 1)
 	{
-		damage = player->damage;
-		enemy->takeDamage(player, damage);
+		damage = damage;
+		enemy->takeDamage( damage);
 		hitting = true;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "-------------------------------------------------- Attack Hit For " << damage << " ------------------------------------------------------- " << endl;
@@ -24,8 +24,8 @@ float Wizard::attack(Player* player, Enemy* enemy)
 	}
 	if (randomNumber == 2)
 	{
-		damage = player->damage;
-		enemy->takeDamage(player, damage);
+		damage = damage;
+		enemy->takeDamage(damage);
 		hitting = true;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "-------------------------------------------------- Attack Hit For " << damage << " ------------------------------------------------------- " << endl;
@@ -43,7 +43,7 @@ float Wizard::attack(Player* player, Enemy* enemy)
 		return false;
 	}
 }
-float Wizard::attack(Player* player,Enemy* enemy, float Modifier) 
+float Wizard::attack(float Modifier) 
 {
 	srand(static_cast<unsigned int>(time(0)));
 	int randomNumber = rand() % 2 + 1;
@@ -56,8 +56,8 @@ float Wizard::attack(Player* player,Enemy* enemy, float Modifier)
 	}
 	if (randomNumber == 1)
 	{
-		float damageTotal = player->damage * Modifier;
-		enemy->takeDamage(player, damageTotal);
+		float damageTotal = damage * Modifier;
+		enemy->takeDamage(damageTotal);
 		heavyAttackedUsed = true;
 		hitting = true;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -75,7 +75,7 @@ float Wizard::attack(Player* player,Enemy* enemy, float Modifier)
 	}
 }
 
-GameState::battleResult Wizard::takeTurn(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves)
+GameState::battleResult Wizard::takeTurn()
 {
 
 	while (true) {
@@ -83,8 +83,8 @@ GameState::battleResult Wizard::takeTurn(Player* player, Enemy* enemy, GameState
 
 		string input;
 		cout << "-------------------------------------------------------- Players Stats -------------------------------------------------" << endl;
-		cout << "Health: " << player->health << endl;
-		cout << "Damage: " << player->damage << endl;
+		cout << "Health: " << health << endl;
+		cout << "Damage: " << damage << endl;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "1: Attack" << endl;
 		cout << "2: Heavy Attack" << endl;
@@ -95,7 +95,7 @@ GameState::battleResult Wizard::takeTurn(Player* player, Enemy* enemy, GameState
 
 		if (input == "1" || input == "Attack" || input == "1: Attack" || input == "attack")
 		{
-			attack(player, enemy);
+			attack();
 			//The functions are both called via attack but different parameters,
 			// therefore different definitions and uses.
 			battleMove* newMove = new battleMove{
@@ -111,8 +111,8 @@ GameState::battleResult Wizard::takeTurn(Player* player, Enemy* enemy, GameState
 		}
 		else if (input == "2" || input == "Heavy" || input == "2: Heavy Attack" || input == "H")
 		{
-			attack(player, enemy, 2);
-			float damage = attack(player, enemy, 2);
+			attack(2);
+			float damage = attack( 2);
 			battleMove* newMove = new battleMove{
 			 gameState->totalTurns + 1,"Wizard", "Heavy Attack",
 			 hitting == true ? damage : 0
@@ -127,7 +127,7 @@ GameState::battleResult Wizard::takeTurn(Player* player, Enemy* enemy, GameState
 		}
 		else if (input == "3" || input == "Brace" || input == "3: Brace" || input == "brace")
 		{
-			brace(player, enemy);
+			brace();
 			battleMove* newMove = new battleMove{
 			 gameState->totalTurns + 1,"Wizard", "Brace",0
 			};
@@ -140,7 +140,7 @@ GameState::battleResult Wizard::takeTurn(Player* player, Enemy* enemy, GameState
 		}
 		else if (input == "4" || input == "Run" || input == "run" || input == "4: Run")
 		{
-			run(player, gameState);
+			run();
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 			cout << "-------------------------------------------------- Wizard ran from the fight -------------------------------------------" << endl;
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -160,7 +160,7 @@ GameState::battleResult Wizard::takeTurn(Player* player, Enemy* enemy, GameState
 
 	}
 }
-GameState::battleResult  Wizard::run(Player* player, GameState* gameState) {
+GameState::battleResult  Wizard::run() {
 	//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	//cout << "------------------------------------------------ Wizard Ran from Fight -------------------------------------------------" << endl;
 	//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;

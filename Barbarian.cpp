@@ -7,13 +7,13 @@
 Barbarian::~Barbarian()
 {
 }
-float Barbarian::attack(Player* player, Enemy* enemy) {
+float Barbarian::attack() {
 	srand(static_cast<unsigned int>(time(0)));
 	int randomNumber = rand() % 4 + 1;
 	if (randomNumber == 1)
 	{
-		damage = player->damage;
-		enemy->takeDamage(player, damage);
+		damage = damage;
+		enemy->takeDamage( damage);
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "-------------------------------------------------- Attack Hit For " << damage << " ------------------------------------------------------- " << endl;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -21,8 +21,8 @@ float Barbarian::attack(Player* player, Enemy* enemy) {
 	}
 	if (randomNumber == 2)
 	{
-		damage = player->damage;
-		enemy->takeDamage(player, damage);
+		damage = damage;
+		enemy->takeDamage(damage);
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "-------------------------------------------------- Attack Hit For " << damage << " ------------------------------------------------------- " << endl;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -30,8 +30,8 @@ float Barbarian::attack(Player* player, Enemy* enemy) {
 	}
 	if (randomNumber == 3)
 	{
-		damage = player->damage;
-		enemy->takeDamage(player, damage);
+		damage = damage;
+		enemy->takeDamage( damage);
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "-------------------------------------------------- Attack Hit For " << damage << " ------------------------------------------------------- " << endl;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -46,7 +46,7 @@ float Barbarian::attack(Player* player, Enemy* enemy) {
 	}
 	return 0;
 }
-float Barbarian::attack(Player* player, Enemy* enemy, float Modifier)
+float Barbarian::attack( float Modifier)
 {
 	srand(static_cast<unsigned int>(time(0)));
 	int randomNumber = rand() % 2 + 1;
@@ -58,8 +58,8 @@ float Barbarian::attack(Player* player, Enemy* enemy, float Modifier)
 	}
 	if (randomNumber == 1)
 	{
-		float damageTotal = player->damage * Modifier;
-		enemy->takeDamage(player, damageTotal);
+		float damageTotal = damage * Modifier;
+		enemy->takeDamage(damageTotal);
 		heavyAttackedUsed = true;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "-------------------------------------------------- Attack Hit For " << damageTotal << " ------------------------------------------------------- " << endl;
@@ -74,7 +74,7 @@ float Barbarian::attack(Player* player, Enemy* enemy, float Modifier)
 		return false;
 	}
 }
-GameState::battleResult  Barbarian::run(Player* player, GameState* gameState) {
+GameState::battleResult  Barbarian::run() {
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	cout << "------------------------------------------------ Barbarian Ran from Fight -------------------------------------------------" << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -84,15 +84,15 @@ GameState::battleResult  Barbarian::run(Player* player, GameState* gameState) {
 
 	return GameState::battleResult::playerRan;
 }
-GameState::battleResult Barbarian::takeTurn(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves)
+GameState::battleResult Barbarian::takeTurn()
 {
 	while (true) {
 
 
 		string input;
 		cout << "-------------------------------------------------------- Players Stats -------------------------------------------------" << endl;
-		cout << "Health: " << player->health << endl;
-		cout << "Damage: " << player->damage << endl;
+		cout << "Health: " << health << endl;
+		cout << "Damage: " << damage << endl;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "1: Attack" << endl;
 		cout << "2: Heavy Attack" << endl;
@@ -103,7 +103,7 @@ GameState::battleResult Barbarian::takeTurn(Player* player, Enemy* enemy, GameSt
 
 		if (input == "1" || input == "Attack" || input == "1: Attack" || input == "attack")
 		{
-			attack(player, enemy);
+			attack();
 			battleMove* newMove = new battleMove{
 				 gameState->totalTurns + 1,"Barbarian", "Attack",
 				 hitting == true ? damage : 0
@@ -117,7 +117,7 @@ GameState::battleResult Barbarian::takeTurn(Player* player, Enemy* enemy, GameSt
 		}
 		else if (input == "2" || input == "Heavy" || input == "2: Heavy Attack" || input == "H")
 		{
-			float damage = attack(player, enemy, 2);
+			float damage = attack( 2);
 			battleMove* newMove = new battleMove{
 			 gameState->totalTurns + 1,"Barbarian", "Heavy Attack",
 			 hitting == true ? damage : 0
@@ -132,7 +132,7 @@ GameState::battleResult Barbarian::takeTurn(Player* player, Enemy* enemy, GameSt
 		}
 		else if (input == "3" || input == "Brace" || input == "3: Brace" || input == "brace")
 		{
-			brace(player, enemy);
+			brace();
 			battleMove* newMove = new battleMove{
 			 gameState->totalTurns + 1,"Barbarian", "Brace",0
 			};
@@ -145,7 +145,7 @@ GameState::battleResult Barbarian::takeTurn(Player* player, Enemy* enemy, GameSt
 		}
 		else if (input == "4" || input == "Run" || input == "run" || input == "4: Run")
 		{
-			run(player, gameState);
+			run();
 			//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 			//cout << "------------------------------------------------ Barbarain ran from the fight ------------------------------------------" << endl;
 			//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;

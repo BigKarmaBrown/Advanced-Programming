@@ -5,13 +5,13 @@
 Archer::~Archer()
 {
 }
-float Archer::attack(Player* player, Enemy* enemy) {
+float Archer::attack() {
 	srand(static_cast<unsigned int>(time(0)));
 	int randomNumber = rand() % 5 + 1;
 	if (randomNumber == 1)
 	{
-		damage = player->damage;
-		enemy->takeDamage(player, damage);
+		damage = damage;
+		enemy->takeDamage( damage);
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "-------------------------------------------------- Attack Hit For " << damage << " ---------------------------------------------------- " << endl;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -19,8 +19,8 @@ float Archer::attack(Player* player, Enemy* enemy) {
 	}
 	if (randomNumber == 2)
 	{
-		damage = player->damage;
-		enemy->takeDamage(player, damage);
+		damage = damage;
+		enemy->takeDamage( damage);
 		hitting = true;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "-------------------------------------------------- Attack Hit For " << damage << " ------------------------------------------------------- " << endl;
@@ -37,7 +37,7 @@ float Archer::attack(Player* player, Enemy* enemy) {
 		return 0;
 	}
 }
-float Archer::attack(Player* player, Enemy* enemy, float Modifier)
+float Archer::attack(float Modifier)
 {
 	srand(static_cast<unsigned int>(time(0)));
 	int randomNumber = rand() % 2 + 1;
@@ -49,8 +49,8 @@ float Archer::attack(Player* player, Enemy* enemy, float Modifier)
 	}
 	if (randomNumber == 1)
 	{
-		float damageTotal = player->damage * Modifier;
-		enemy->takeDamage(player, damageTotal);
+		float damageTotal = damage * Modifier;
+		enemy->takeDamage(damageTotal);
 		heavyAttackedUsed = true;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		cout << "-------------------------------------------------- Attack Hit For " << damageTotal << " ------------------------------------------------------- " << endl;
@@ -65,7 +65,7 @@ float Archer::attack(Player* player, Enemy* enemy, float Modifier)
 		return false;
 	}
 }
-GameState::battleResult  Archer::run(Player* player, GameState* gameState) {
+GameState::battleResult  Archer::run() {
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	cout << "------------------------------------------------ Archer Ran from Fight -------------------------------------------------" << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -75,13 +75,13 @@ GameState::battleResult  Archer::run(Player* player, GameState* gameState) {
 	
 	return GameState::battleResult::playerRan;
 }
-GameState::battleResult Archer::takeTurn(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves) {
+GameState::battleResult Archer::takeTurn() {
 	while (true){
 
 	string input;
 	cout << "-------------------------------------------------------- Players Stats -------------------------------------------------" << endl;
-	cout << "Health: " << player->health << endl;
-	cout << "Damage: " << player->damage << endl;
+	cout << "Health: " << health << endl;
+	cout << "Damage: " << damage << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	cout << "1: Attack" << endl;
 	cout << "2: Heavy Attack" << endl;
@@ -92,7 +92,7 @@ GameState::battleResult Archer::takeTurn(Player* player, Enemy* enemy, GameState
 
 	if (input == "1" || input == "Attack" || input == "1: Attack" || input == "attack")
 	{
-		attack(player, enemy);
+		attack();
 		battleMove* newMove = new battleMove{
 			 gameState->totalTurns + 1,"Archer", "Attack",
 			 hitting == true ? damage : 0
@@ -108,7 +108,7 @@ GameState::battleResult Archer::takeTurn(Player* player, Enemy* enemy, GameState
 	}
 	else if (input == "2" || input == "Heavy" || input == "2: Heavy Attack" || input == "H")
 	{
-		float damage = attack(player, enemy, 2);
+		float damage = attack( 2);
 		battleMove* newMove = new battleMove{
 		 gameState->totalTurns + 1,"Archer", "Heavy Attack",
 		 hitting == true ? damage : 0
@@ -123,7 +123,7 @@ GameState::battleResult Archer::takeTurn(Player* player, Enemy* enemy, GameState
 	}
 	else if (input == "3" || input == "Brace" || input == "3: Brace" || input == "brace")
 	{
-		brace(player, enemy);
+		brace();
 		battleMove* newMove = new battleMove{
 		 gameState->totalTurns + 1,"Archer", "Brace",0
 		};
@@ -135,7 +135,7 @@ GameState::battleResult Archer::takeTurn(Player* player, Enemy* enemy, GameState
 	}
 	else if (input == "4" || input == "Run" || input == "run" || input == "4: Run")
 	{
-		run(player, gameState);
+		run();
 		//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		//cout << "-------------------------------------------------- Archer ran from the fight -------------------------------------------" << endl;
 		//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;

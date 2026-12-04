@@ -7,31 +7,18 @@ using namespace std;
 #include "LinkedListMoves.h"
 #include "Tree.h"
 
+
+
+
+Tree* tree = new Tree();
 int GameState::AccountTurns = 0;
 int Player::RunCount = 0;
 //A static member declares a variable that there is only one instance of
 // which is shared by all objects. 
 // It belongs to one class and is initialised outside of the class 
 // unless with const.
-int main()
-{
-    Menu menu;
-    Enemy* enemy = NULL;
-    Player* player = NULL;
-    //A pointer is defined. 
-   // Which can only be passed in information of a specified type. e
-    GameState* result = NULL;
-    GameState::battleResult::playerNotInFight;
-   
-    GameState gameState();
-
-    NightCycle* cycle = new NightCycle();
-
-
-    //LinkedListMoves* battleHistory;
-    LinkedListMoves* battleHistory = new LinkedListMoves();
-    Tree* tree = new Tree();
-        
+void seedTree() {
+    
     Goblin* goblin0 = new Goblin();
     Goblin* goblin1 = new Goblin();
     Goblin* goblin2 = new Goblin();
@@ -52,14 +39,37 @@ int main()
     Dragon* dragon3 = new Dragon();
     Dragon* dragon4 = new Dragon();
     Dragon* dragon5 = new Dragon();
-    
+
     tree->Insert(6, dragon0);
     tree->Insert(7, dragon1);
     tree->Insert(8, dragon2);
     tree->Insert(9, dragon3);
     tree->Insert(10, dragon4);
     tree->Insert(11, dragon5);
-        
+}
 
-    menu.StartMenu(player, enemy, result, cycle, battleHistory, tree);
+int main()
+{
+
+    Enemy* enemy = NULL;
+    Player* player = NULL;
+    //A pointer is defined. 
+   // Which can only be passed in information of a specified type. e
+    NightCycle* cycle = new NightCycle();
+    LinkedListMoves* battleHistory = new LinkedListMoves();
+    
+    seedTree();
+
+    LinkedListMoves* moves = new LinkedListMoves;
+
+    GameState* gameState = new GameState(player, enemy, cycle, moves);
+    
+   
+    
+    Menu* menu = new Menu(player, enemy, gameState, cycle, moves, tree);
+    menu->StartMenu();
+
+
+
+    
 }

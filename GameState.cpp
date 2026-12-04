@@ -8,7 +8,7 @@ using namespace std;
 #include <iostream>
 
 
-GameState::battleResult GameState::GameStart(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves)
+GameState::battleResult GameState::GameStart()
 {
 	system("CLS");
 	srand(static_cast<unsigned int>(time(0)));
@@ -41,7 +41,7 @@ GameState::battleResult GameState::GameStart(Player* player, Enemy* enemy, GameS
 		
 		if (player->health <= 0 || enemy->health <= 0) {
 			try {
-				displayWinner(player, enemy, moves);
+				displayWinner();
 			if (player->health <= 0) {
 				return battleResult::playerLose;
 			}
@@ -61,7 +61,7 @@ GameState::battleResult GameState::GameStart(Player* player, Enemy* enemy, GameS
 		}
 		else if (whosTurn == 1)
 		{
-			 auto turn = player->takeTurn(player, enemy, gameState, cycle, moves);
+			 auto turn = player->takeTurn();
 			 AccountTurns++;
 			 if (playerRanBool == true) {
 				 return battleResult::playerRan;
@@ -79,7 +79,7 @@ GameState::battleResult GameState::GameStart(Player* player, Enemy* enemy, GameS
 		}
 	
 		else if (whosTurn == 2) {
-			enemy->taketurn(enemy, player, cycle, gameState, moves);
+			enemy->taketurn();
 			AccountTurns++;
 			system("Pause");
 			system("CLS");
@@ -98,7 +98,7 @@ GameState::battleResult GameState::GameStart(Player* player, Enemy* enemy, GameS
 
 }
 
-void GameState::displayWinner(Player* player, Enemy* enemy, LinkedListMoves* moves) {
+void GameState::displayWinner() {
 	if (enemy->health <= 0)
 	{
 		player->killed++;
@@ -115,8 +115,8 @@ void GameState::displayWinner(Player* player, Enemy* enemy, LinkedListMoves* mov
 
 		player->damage += 10;
 		player->maxHealth += 10;
-		displayDead(player);
-		DisplayBattleHistory(moves);
+		displayDead();
+		DisplayBattleHistory();
 		system("Pause");
 		//delete enemy;
 	
@@ -134,16 +134,16 @@ void GameState::displayWinner(Player* player, Enemy* enemy, LinkedListMoves* mov
 		cout << "-------------------------------------------------------- GAME OVER -----------------------------------------------------" << endl;
 		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 
-		displayDead(player);
+		displayDead();
 		//delete player;
-		DisplayBattleHistory(moves);
+		DisplayBattleHistory();
 		system("Pause");
 		
 		return;
 	}
 }
 
-void GameState::displayDead(Player* player)
+void GameState::displayDead()
 {
 	
 	cout << "Enemies Slain: " << player->killed << endl;
@@ -173,7 +173,7 @@ void GameState::displayDead(Player* player)
 	 }
 }
 
- void GameState::DisplayBattleHistory(LinkedListMoves* moves)
+ void GameState::DisplayBattleHistory()
  {
 	 system("Pause");
 	 system("CLS");
@@ -207,10 +207,5 @@ void GameState::displayDead(Player* player)
 	
  }
 
- GameState::GameState(LinkedListMoves* moves)
- {
-	// moves->
-	 //moves->battleHistory = moves->battleHistory;
- }
 
 

@@ -7,9 +7,7 @@
 using namespace std;
 
 
-
-
-void Enemy::chargeAttack(NightCycle* cycle)
+void Enemy::chargeAttack()
 {
 	*cycle = *cycle + 1;
 
@@ -19,57 +17,12 @@ void Enemy::chargeAttack(NightCycle* cycle)
 	return;
 }
 
-void Enemy::heal(Enemy* enemy)
+void Enemy::heal()
 {
-	srand(static_cast<unsigned int>(time(0)));
-	int randomNumber = rand() % 3 + 1;
-
-	switch (randomNumber) {
-	case 1:
-	{
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		cout << "--------------------------------------------- Enemy Healed for 5 health ------------------------------------------------" << endl;
-
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		enemy->health += 5;
-
-		return;
-
-	}
-	case 2:
-	{
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		cout << "--------------------------------------------- Enemy Healed for 10 health -----------------------------------------------" << endl;
-
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		enemy->health += 10;
-		return;
-
-	}
-	case 3:
-	{
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		cout << "--------------------------------------------- Enemy Tried To Heal But Failed -------------------------------------------" << endl;
-
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		return;
-	}
-	default:
-	{
-		cout << "Default case" << endl;
-		return ;
-	}
-
-	}
-
-
-	//float damageBraced = player->damage / 2;
-	//cout << "Enemy braced for your hit! " << endl;
-	return ;
-	
 }
 
-void Enemy::taketurn(Enemy* enemy, Player* player,NightCycle* cycle, GameState* gameState, LinkedListMoves* moves)
+
+void Enemy::taketurn()
 {
 	srand(static_cast<unsigned int>(time(0)));
 	int randomNumber = rand() % 3 + 1;
@@ -79,7 +32,7 @@ void Enemy::taketurn(Enemy* enemy, Player* player,NightCycle* cycle, GameState* 
 	{
 	case 0: {
 	//	enemy->attack(enemy->damage, player, cycle);
-		float damageTemp = enemy->attack(enemy->damage, player, cycle);
+		float damageTemp = enemy->attack(damage);
 		player->takeDamage(damageTemp);
 
 		battleMove* newMove = new battleMove{
@@ -95,7 +48,7 @@ void Enemy::taketurn(Enemy* enemy, Player* player,NightCycle* cycle, GameState* 
 	}
 		
 	case 1: {
-		chargeAttack(cycle);
+		chargeAttack();
 		battleMove* newMove = new battleMove{
 			 gameState->totalTurns + 1, enemy->displayName(), "Charged attack", 0
 		};
@@ -108,7 +61,7 @@ void Enemy::taketurn(Enemy* enemy, Player* player,NightCycle* cycle, GameState* 
 		break;
 	}
 	case 2: {
-		heal(enemy);
+		heal();
 		battleMove* newMove = new battleMove{
 		 gameState->totalTurns + 1, enemy->displayName(), "Healed Enemy", 0
 		};
@@ -125,7 +78,7 @@ void Enemy::taketurn(Enemy* enemy, Player* player,NightCycle* cycle, GameState* 
 	}
 }
 
-void Enemy::takeDamage(Player* player, float damage)
+void Enemy::takeDamage(float damage)
 {
 	
 	health = health - damage;
@@ -138,6 +91,15 @@ void Enemy::displayPicture()
 string Enemy::displayName()
 {
 	return "Enemy got no name";
+}
+void Enemy::setHealth(float health)
+{
+	health = health;
+}
+
+float Enemy::getHealth() const
+{
+	return health;	
 }
 //
 //float Enemy::calcDamage(float damage)

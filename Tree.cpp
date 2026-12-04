@@ -24,6 +24,41 @@ void Tree::DisplayInOrder(Node* localRoot) {
         DisplayInOrder(localRoot->rightChild);
     }
 }
+void Tree::rotateLeftOnce(Node*& node) {
+    Node* otherNode;
+    otherNode = node->leftChild;
+    node->leftChild = otherNode->rightChild;
+    otherNode->rightChild = node;
+    node = otherNode;
+}
+void Tree::rotateLeftTwice(Node*& node) {
+    rotateRightOnce(node->leftChild);
+    rotateLeftOnce(node);
+}
+void Tree::rotateRightTwice(Node*& node) {
+    rotateLeftOnce(node->rightChild);
+    rotateRightOnce(node);
+}
+void Tree::rotateRightOnce(Node*& node) {
+    Node* otherNode;
+    otherNode = node->rightChild;
+    node->rightChild = otherNode->leftChild;
+    otherNode->leftChild = node;
+    node = otherNode;
+}
+int Tree::Height(Node* node) {
+    int left;
+    int right;
+    if (node == NULL)
+        return 0;
+    left = Height(node->leftChild);
+    right = Height(node->rightChild);
+    if (left > right)
+        return left + 1;
+    else
+        return right + 1;
+}
+
 
 void Tree::Insert( int data, Enemy* enemy)
 {

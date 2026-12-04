@@ -8,8 +8,10 @@ class Goblin : public Enemy
 public:
 	Goblin();
 	~Goblin();
-	float attack(float damage, Player* player, NightCycle* cycle) override;
+	float attack(float damage) override;
 	void displayPicture() override;
 	string displayName() override;
-	
+	void setHealth(float health) override;
+
+	void heal() override;
 };

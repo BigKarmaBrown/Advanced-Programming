@@ -8,8 +8,8 @@ class Dragon : public Enemy
 public:
 	Dragon();
 	~Dragon();
-	float attack(float damage, Player* player, NightCycle* cycle) override;
+	float attack(float damage) override;
 	void displayPicture() override;
 	string displayName() override;
-	
+	void heal() override;
 };
