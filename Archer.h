@@ -12,7 +12,7 @@ protected:
 	bool heavyAttackedUsed = false;
 	bool hitting = false;
 public:
-	Archer() : Player(30, 30, 30) {};
+	Archer(GameState* gameState, Enemy* enemy, LinkedListMoves* moves, NightCycle* cycle) : Player(30, 30, 30, enemy, gameState, moves, cycle) {};
 	~Archer();
 	float attack() override;
 	float attack(float Modifier) override;

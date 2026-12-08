@@ -32,11 +32,11 @@ void Enemy::taketurn()
 	{
 	case 0: {
 	//	enemy->attack(enemy->damage, player, cycle);
-		float damageTemp = enemy->attack(damage);
+		float damageTemp = attack(damage);
 		player->takeDamage(damageTemp);
 
 		battleMove* newMove = new battleMove{
-			 gameState->totalTurns + 1, enemy->displayName(), "attack",hitting == true ? enemy->damage : 0
+			 gameState->totalTurns + 1, displayName(), "attack",hitting == true ? damage : 0
 		};
 		Link* link = new Link(newMove);
 		moves->Insert(link);
@@ -50,7 +50,7 @@ void Enemy::taketurn()
 	case 1: {
 		chargeAttack();
 		battleMove* newMove = new battleMove{
-			 gameState->totalTurns + 1, enemy->displayName(), "Charged attack", 0
+			 gameState->totalTurns + 1, displayName(), "Charged attack", 0
 		};
 		Link* link = new Link(newMove);
 		moves->Insert(link);
@@ -63,7 +63,7 @@ void Enemy::taketurn()
 	case 2: {
 		heal();
 		battleMove* newMove = new battleMove{
-		 gameState->totalTurns + 1, enemy->displayName(), "Healed Enemy", 0
+		 gameState->totalTurns + 1, displayName(), "Healed Enemy", 0
 		};
 		Link* link = new Link(newMove);
 		moves->Insert(link);
@@ -101,6 +101,20 @@ float Enemy::getHealth() const
 {
 	return health;	
 }
+void Enemy::setPlayer(Player* player) {
+	this->player = player;
+}
+//void Enemy::setCycle(NightCycle* cycle) {
+//	this->cycle = cycle;
+//}
+//void Enemy::setGameState(GameState* gameState) {
+//	this->gameState = gameState;
+//}
+void Enemy::assignValues(GameState* gameState, NightCycle* cycle, LinkedListMoves* moves) {
+	this->cycle = cycle;
+	this->gameState = gameState;
+	this->moves = moves;
+  }
 //
 //float Enemy::calcDamage(float damage)
 //{

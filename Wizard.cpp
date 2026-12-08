@@ -165,7 +165,7 @@ GameState::battleResult  Wizard::run() {
 	//cout << "------------------------------------------------ Wizard Ran from Fight -------------------------------------------------" << endl;
 	//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	heavyAttackedUsed = false;
-	health = maxHealth;
+	//health = maxHealth;
 	gameState->playerRan;
 	return GameState::battleResult::playerRan;
 }

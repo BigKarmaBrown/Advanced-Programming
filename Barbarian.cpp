@@ -79,7 +79,7 @@ GameState::battleResult  Barbarian::run() {
 	cout << "------------------------------------------------ Barbarian Ran from Fight -------------------------------------------------" << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	heavyAttackedUsed = false;
-	health = maxHealth;
+	//health = maxHealth;
 	gameState->playerRan;
 
 	return GameState::battleResult::playerRan;
@@ -103,11 +103,13 @@ GameState::battleResult Barbarian::takeTurn()
 
 		if (input == "1" || input == "Attack" || input == "1: Attack" || input == "attack")
 		{
+		
 			attack();
 			battleMove* newMove = new battleMove{
 				 gameState->totalTurns + 1,"Barbarian", "Attack",
 				 hitting == true ? damage : 0
 			};
+
 			Link* link = new Link(newMove);
 			moves->Insert(link);
 			//tree->battleHistory->Insert(newMove);

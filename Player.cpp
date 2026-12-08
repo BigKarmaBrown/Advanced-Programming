@@ -78,3 +78,6 @@ int Player::getHealth() const
 {
 	return health;
 }
+void Player::setEnemy(Enemy* enemy) {
+	this->enemy = enemy;
+}

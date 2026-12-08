@@ -11,7 +11,7 @@ protected:
 	bool heavyAttackedUsed = false;
 	bool hitting = false;
 public:
-	Wizard() : Player(40, 30, 30) {};
+	Wizard(GameState* gameState, Enemy* enemy, LinkedListMoves* moves, NightCycle* cycle) : Player(40, 30, 30, enemy, gameState, moves, cycle) {};
 	//Subclasses can derive constructors for when they are instantiated.
 	~Wizard();
 	float attack() override;

@@ -10,6 +10,10 @@ using namespace std;
 
 GameState::battleResult GameState::GameStart()
 {
+	totalTurns = 0;
+	player->setEnemy(enemy);
+	enemy->setPlayer(player);
+	
 	system("CLS");
 	srand(static_cast<unsigned int>(time(0)));
 	int whosTurn = rand() % 2 + 1;
@@ -34,11 +38,11 @@ GameState::battleResult GameState::GameStart()
 	system("CLS");
 	enemy->displayPicture();
 	while (true){
-		if (playerRanBool == true) {
+		if (playerRanBool == true) {    
 			player->RunCount++;
 			return battleResult::playerRan;
 		}
-		
+
 		if (player->health <= 0 || enemy->health <= 0) {
 			try {
 				displayWinner();
@@ -205,6 +209,15 @@ void GameState::displayDead()
 	 }
 	
 	
+ }
+
+ void GameState::setEnemy(Enemy* enemy) {
+	 this->enemy = enemy;
+ }
+
+ void GameState::setPlayer(Player* player)
+ {
+	 this->player = player;
  }
 
 

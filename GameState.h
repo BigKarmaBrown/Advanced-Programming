@@ -14,11 +14,15 @@ class GameState
 {
 private:
 	LinkedListMoves* moves;
-	Player* player;
-	Enemy* enemy;
+	
 	//GameState* gameState;
 	NightCycle* cycle;
+
+protected:
+
 public:
+	Player* player;
+	Enemy* enemy;
 	int totalTurns = 0;
 	bool playersTurn = false;
 	bool playerRanBool = false;
@@ -43,6 +47,8 @@ public:
 	void displayDead();
 	static void showTurn(int turn);
 	void DisplayBattleHistory();
+	void setEnemy(Enemy* enemy);
+	void setPlayer(Player* player);
 	enum Move {
 		attack, heavyAttack, run, brace
 	};

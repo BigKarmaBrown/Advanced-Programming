@@ -70,7 +70,7 @@ GameState::battleResult  Archer::run() {
 	cout << "------------------------------------------------ Archer Ran from Fight -------------------------------------------------" << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	heavyAttackedUsed = false;
-	health = maxHealth;
+	//health = maxHealth;
 	gameState->playerRan;
 	
 	return GameState::battleResult::playerRan;

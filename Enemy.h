@@ -17,27 +17,32 @@ private:
 	LinkedListMoves* moves;
 	
 protected:
-		Enemy* enemy;
+		
 		NightCycle* cycle;
 public:
-	Enemy(Player* player, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves, Enemy* enemy) : player(player), gameState(gameState), cycle(cycle), moves(moves), enemy(enemy) {
+	Enemy(float health, float damage, float maxhealth, Player* player, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves) 
+		: health(health), damage(damage), maxHealth(maxhealth), player(player), gameState(gameState), cycle(cycle), moves(moves) {
+		this->health = health;
+		this->damage = damage;
+		this->maxHealth = maxhealth;
 		this->player = player;
 		this->gameState = gameState;
 		this->cycle = cycle;
 		this->moves = moves;
-		this->enemy = enemy;
+		
 	}
 
 
 	Enemy() {
-		this->player = player;
-		this->gameState = gameState;
-		this->cycle = cycle;
-		this->moves = moves;
-		this->enemy = enemy;
+		player = nullptr;
+		gameState = nullptr;
+		cycle = nullptr;
+		moves = nullptr;
+	
 	};
 
 	float health = 0;
+	float maxHealth = 0;
 	float damage = 0;
 	bool hitting = false;
 	 
@@ -53,4 +58,10 @@ public:
 
 	 void setHealth(int h);
 	 float getHealth() const;
+
+	 void setPlayer(Player* player);
+
+	// void setCycle(NightCycle* cycle);
+	 //void setGameState(GameState* gameState);
+	 void assignValues(GameState* gameState, NightCycle* cycle, LinkedListMoves* moves);
 };

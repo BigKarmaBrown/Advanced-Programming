@@ -12,7 +12,7 @@ protected:
 	bool heavyAttackedUsed = false;
 	bool hitting = false;
 public:
-	Barbarian() : Player(15, 50, 50) {};
+	Barbarian(GameState* gameState, Enemy* enemy, LinkedListMoves* moves, NightCycle* cycle) : Player(15, 50, 50, enemy, gameState, moves, cycle) {};
 	~Barbarian();
 	float attack() override;
 	float attack(float Modifier) override;

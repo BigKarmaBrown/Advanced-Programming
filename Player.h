@@ -30,7 +30,8 @@ public:
 	float brace();
 	float damage = 0;
 	float heavyDamage = 0;
-	Player(float damage, float health, float maxHealth) : damage(damage), health(health), maxHealth(maxHealth) {
+	Player(float damage, float health, float maxHealth, Enemy* enemy, GameState* gameState, LinkedListMoves* moves, NightCycle* cycle) 
+		: damage(damage), health(health), maxHealth(maxHealth), enemy(enemy), gameState(gameState), moves(moves), cycle(cycle) {
 		this->damage = damage;
 		this->health = health;
 		this->maxHealth = maxHealth;
@@ -55,5 +56,6 @@ public:
 	virtual float attack(float Modifier);
 	static int RunCount;
 	friend class GameState;
+	void setEnemy(Enemy* enemy);
 	//Another class is stated to be a friend of this class.
 };
