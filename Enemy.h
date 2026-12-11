@@ -20,8 +20,8 @@ protected:
 		
 		NightCycle* cycle;
 public:
-	Enemy(float health, float damage, float maxhealth, Player* player, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves) 
-		: health(health), damage(damage), maxHealth(maxhealth), player(player), gameState(gameState), cycle(cycle), moves(moves) {
+	Enemy(int data, float health, float damage, float maxhealth, Player* player, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves) 
+		:data(data), health(health), damage(damage), maxHealth(maxhealth), player(player), gameState(gameState), cycle(cycle), moves(moves) {
 		this->health = health;
 		this->damage = damage;
 		this->maxHealth = maxhealth;
@@ -29,7 +29,7 @@ public:
 		this->gameState = gameState;
 		this->cycle = cycle;
 		this->moves = moves;
-		
+		data = NULL;
 	}
 
 
@@ -38,7 +38,7 @@ public:
 		gameState = nullptr;
 		cycle = nullptr;
 		moves = nullptr;
-	
+		data = NULL;
 	};
 
 	float health = 0;
@@ -64,4 +64,8 @@ public:
 	// void setCycle(NightCycle* cycle);
 	 //void setGameState(GameState* gameState);
 	 void assignValues(GameState* gameState, NightCycle* cycle, LinkedListMoves* moves);
+
+
+
+	 int data;
 };

@@ -145,15 +145,19 @@ void Menu::characterSelection()
 void Menu::chooseOpponent()
 {
 	system("CLS");
+
+
 	while (true) {
 		//tree->root = tree->deleteNode(tree->root, tree->root->data);
-		if (enemy != NULL) {
+		if (enemy != NULL) 
+		{
 		enemy->health = enemy->maxHealth;
 		}
 		
 		player->health = player->maxHealth;
 		//GameState* gameState = new GameState(player, enemy, gameState, cycle, moves);
-		if (gameState->playerRanBool == true) {
+		if (gameState->playerRanBool == true)
+		{
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 			cout << "--------------------------------------------------- Ran Succesfully ----------------------------------------------------" << endl;
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -164,7 +168,8 @@ void Menu::chooseOpponent()
 		static int goblinsKilled = 0;
 		static int dragonsKilled = 0;
 
-		if (goblinsKilled >= 6 && dragonsKilled >= 6 ) {
+		if (goblinsKilled >= 6 && dragonsKilled >= 6 ) 
+		{
 			
 
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -172,7 +177,8 @@ void Menu::chooseOpponent()
 			cout << "-------------------------------------------------- CONGRATULATIONS -----------------------------------------------------" << endl;
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 
-			if (player->RunCount > 2) {
+			if (player->RunCount > 2) 
+			{
 				cout << endl << "Try not to run away as much next time" << endl;
 			}
 
@@ -214,7 +220,8 @@ void Menu::chooseOpponent()
 		
 			return;
 		}
-		else if (choice == "1" || choice == "Goblin" || choice == "goblin" || choice == "Gob" || choice == "gob") {
+		else if (choice == "1" || choice == "Goblin" || choice == "goblin" || choice == "Gob" || choice == "gob")
+		{
 
 			if (goblinsKilled >= 6)
 			{
@@ -226,68 +233,73 @@ void Menu::chooseOpponent()
 			else {
 				cout << "Goblins killed: " << goblinsKilled << endl;
 				system("pause");
-				switch (goblinsKilled) {
-				case 0: {
-					//cout << "Case 0" << endl;
-					Node* foundNode = tree->Find(1);
-					if (foundNode == nullptr)
+				switch (goblinsKilled) 
+				{
+					case 0: 
 					{
-						cout << "Node not found!" << endl;
-						system("pause");
+						//cout << "Case 0" << endl;
+						cout << "tree:" << tree;
+						tree->root = tree->Find(0, tree->root);
+						system("Pause");
+						Node* foundNode = tree->Search(0);
+						enemy = foundNode->enemy;
+						gameState->setEnemy(enemy);
+						break;
+					}
+
+					case 1: 
+					{
+						//	cout << "Case 1" << endl;
+						Node* foundNode = tree->Search(1);
+						enemy = foundNode->enemy;
+						gameState->setEnemy(enemy);
+						break;
+					}
+
+					case 2: 
+					{
+						Node* foundNode = tree->Search(2);
+						//cout << "Case 2" << endl;
+						enemy = foundNode->enemy;
+						gameState->setEnemy(enemy);
+						break;
+					}
+
+					case 3:
+					{
+						Node* foundNode = tree->Search(3);
+						//cout << "Case 3" << endl;
+						enemy = foundNode->enemy;
+						gameState->setEnemy(enemy);
+						break;
+					}
+
+					case 4:
+					{
+
+						Node* foundNode = tree->Search(4);
+						//cout << "Case 4" << endl;
+						enemy = foundNode->enemy;
+						gameState->setEnemy(enemy);
+						break;
+					}
+					case 5: 
+					{
+						Node* foundNode = tree->Search(5);
+						enemy = foundNode->enemy;
+						gameState->setEnemy(enemy);
+						//cout << "Case 5" << endl;
+						break;
+					}
+
+					default:
+					{
+						//cout << "Default" << endl;
+						cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+						cout << "-------------------------------------------- All Goblins Defeated ------------------------------------------------------" << endl;
+						cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 						return;
 					}
-					enemy = foundNode->enemy;
-					gameState->setEnemy(enemy);
-					break;
-				}
-
-				case 1: {
-					//	cout << "Case 1" << endl;
-					Node* foundNode = tree->Find(1);
-					enemy = foundNode->enemy;
-					gameState->setEnemy(enemy);
-					break;
-				}
-
-				case 2: {
-					Node* foundNode = tree->Find(2);
-					//cout << "Case 2" << endl;
-					enemy = foundNode->enemy;
-					gameState->setEnemy(enemy);
-					break;
-				}
-
-				case 3: {
-					Node* foundNode = tree->Find(3);
-					//cout << "Case 3" << endl;
-					enemy = foundNode->enemy;
-					gameState->setEnemy(enemy);
-					break;
-				}
-
-				case 4: {
-
-					Node* foundNode = tree->Find(4);
-					//cout << "Case 4" << endl;
-					enemy = foundNode->enemy;
-					gameState->setEnemy(enemy);
-					break;
-				}
-				case 5: {
-					Node* foundNode = tree->Find(5);
-					enemy = foundNode->enemy;
-					gameState->setEnemy(enemy);
-					//cout << "Case 5" << endl;
-					break;
-				}
-
-				default: {
-					//cout << "Default" << endl;
-					cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-					cout << "-------------------------------------------- All Goblins Defeated ------------------------------------------------------" << endl;
-					cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-					return;
-				}
 
 				}
 				//cout << enemy;
@@ -331,27 +343,27 @@ void Menu::chooseOpponent()
 			switch (dragonsKilled) {
 			case 0: {
 				//cout << "Case 0" << endl;
-				Node* foundNode = tree->Find(6);
+				Node* foundNode = tree->Search(6);
 				enemy = foundNode->enemy;
 				break;
 			}
 
 			case 1: {
 				//	cout << "Case 1" << endl;
-				Node* foundNode = tree->Find(7);
+				Node* foundNode = tree->Search(7);
 				enemy = foundNode->enemy;
 				break;
 			}
 
 			case 2: {
-				Node* foundNode = tree->Find(8);
+				Node* foundNode = tree->Search(8);
 				//cout << "Case 2" << endl;
 				enemy = foundNode->enemy;
 				break;
 			}
 
 			case 3: {
-				Node* foundNode = tree->Find(9);
+				Node* foundNode = tree->Search(9);
 				//cout << "Case 3" << endl;
 				enemy = foundNode->enemy;
 				break;
@@ -359,13 +371,13 @@ void Menu::chooseOpponent()
 
 			case 4: {
 
-				Node* foundNode = tree->Find(10);
+				Node* foundNode = tree->Search(10);
 				//cout << "Case 4" << endl;
 				enemy = foundNode->enemy;
 				break;
 			}
 			case 5: {
-				Node* foundNode = tree->Find(11);
+				Node* foundNode = tree->Search(11);
 				enemy = foundNode->enemy;
 				//cout << "Case 5" << endl;
 				break;
@@ -374,7 +386,7 @@ void Menu::chooseOpponent()
 			default: {
 				//cout << "Default" << endl;
 				cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-				cout << "-------------------------------------------- All Goblins Defeated ------------------------------------------------------" << endl;
+				cout << "-------------------------------------------- All Dragons Defeated ------------------------------------------------------" << endl;
 				cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 				return;
 			}
@@ -382,8 +394,6 @@ void Menu::chooseOpponent()
 			}
 			cycle = new NightCycle();
 			enemy->assignValues(gameState,cycle,moves);
-			//->setCycle(cycle);
-			//enemy->setGameState(gameState);
 			gameState->playerRanBool = false;
 			cout << "-------------------------------------------------- Dragon  Selected ----------------------------------------------------" << endl;
 			system("pause");
@@ -410,3 +420,31 @@ void Menu::chooseOpponent()
 	}
 }
 
+Tree* Menu::getTree()
+{
+	return tree;
+}
+void Menu::setTree(Tree* tree)
+{
+	this->tree = tree;
+}
+
+//9
+//1
+//2
+//2
+//5
+//1
+//6
+//4
+//1
+//1
+//8
+//2
+//5
+//2
+//2
+//2
+//3
+//1
+//6

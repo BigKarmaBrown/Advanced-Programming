@@ -6,19 +6,26 @@ class GameState;
 //#include "PriorityQueue.h"
 class Tree      //store enemies
 {
+private: 
+    Node* rotateLeftOnce(Node* node);
+    Node* rotateLeftTwice(Node* node);
+    Node* rotateRightOnce(Node* node);
+    Node* rotateRightTwice(Node* node);
+
+
 public:
 
 
     Node* root;
-    Tree();
-    Node* Find(int key);
+    Tree() : root(root) {
+    
+    };
+ 
+    Node* Search(int key);
     void DisplayInOrder(Node* localRoot);
-    void rotateLeftOnce(Node*& node);
-    void rotateLeftTwice(Node*& node);
-    void rotateRightOnce(Node*& node);
-    void rotateRightTwice(Node*& node);
-    int Height(Node* node); // add to diagram ollie
-    void Insert(int data, Enemy* enemy);
+
+    int Height(Node* node); 
+    Node* Insert(int data, Node* enemy, Enemy* e);
 
     Node* deleteNode(Node* root, int id);
 

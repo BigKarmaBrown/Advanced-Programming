@@ -20,7 +20,7 @@ private:
 	GameState* gameState;
 	NightCycle* cycle;
 	LinkedListMoves* moves;
-	Tree* tree;
+	
 public:
 	Menu(Player* player, Enemy* enemy, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves, Tree* tree) : player(player), enemy(enemy), gameState(gameState), cycle(cycle), moves(moves), tree(tree)
 	{
@@ -36,4 +36,7 @@ public:
 	void StartMenu();
 	void characterSelection();
 	void chooseOpponent();
+Tree* tree;
+	Tree* getTree();
+	void setTree(Tree* tree);
 };

@@ -48,7 +48,7 @@ public:
 	float maxHealth = 0;
 	float health = 0;
 	virtual GameState::battleResult takeTurn();
-	void setHealth(int h);
+	void setHealth(float h);
 	int getHealth() const;
 	virtual float attack();
 	//A base class has the keyword 'Virtual' which allows subclasses 

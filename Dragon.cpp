@@ -6,7 +6,7 @@ Dragon::~Dragon()
 }
 
 float Dragon::attack(float damage) {
-	srand(time(0));
+	srand(static_cast<unsigned int>(time(0)));
 	int randomNumber = rand() % 2 + 1;
     float multiplier = 0;
     if (cycle->calcDay(cycle) == true) {

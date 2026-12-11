@@ -94,7 +94,7 @@ string Enemy::displayName()
 }
 void Enemy::setHealth(float health)
 {
-	health = health;
+	this->health = health;
 }
 
 float Enemy::getHealth() const

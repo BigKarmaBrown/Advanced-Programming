@@ -70,7 +70,7 @@ GameState::battleResult Player::takeTurn()
 	return GameState::battleResult::playerMidFight;
 }
 
-void Player::setHealth(int h)
+void Player::setHealth(float h)
 {
 	health = h;
 }
