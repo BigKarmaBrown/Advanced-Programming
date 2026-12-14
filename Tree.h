@@ -17,7 +17,7 @@ public:
 
 
     Node* root;
-    Tree() : root(root) {
+    Tree() : root(nullptr) {
     
     };
  

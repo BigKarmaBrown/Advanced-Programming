@@ -237,11 +237,13 @@ void Menu::chooseOpponent()
 				{
 					case 0: 
 					{
-						//cout << "Case 0" << endl;
-						cout << "tree:" << tree;
-						tree->root = tree->Find(0, tree->root);
-						system("Pause");
+
 						Node* foundNode = tree->Search(0);
+						if (foundNode == nullptr) {
+							cout << "no enemy found" << endl;
+							system("Pause");
+							return;
+						}
 						enemy = foundNode->enemy;
 						gameState->setEnemy(enemy);
 						break;
@@ -249,8 +251,12 @@ void Menu::chooseOpponent()
 
 					case 1: 
 					{
-						//	cout << "Case 1" << endl;
 						Node* foundNode = tree->Search(1);
+						if (foundNode == nullptr) {
+							cout << "no enemy found" << endl;
+							system("Pause");
+							return;
+						}
 						enemy = foundNode->enemy;
 						gameState->setEnemy(enemy);
 						break;
@@ -259,7 +265,11 @@ void Menu::chooseOpponent()
 					case 2: 
 					{
 						Node* foundNode = tree->Search(2);
-						//cout << "Case 2" << endl;
+						if (foundNode == nullptr) {
+							cout << "no enemy found" << endl;
+							system("Pause");
+							return;
+						}
 						enemy = foundNode->enemy;
 						gameState->setEnemy(enemy);
 						break;
@@ -268,7 +278,11 @@ void Menu::chooseOpponent()
 					case 3:
 					{
 						Node* foundNode = tree->Search(3);
-						//cout << "Case 3" << endl;
+						if (foundNode == nullptr) {
+							cout << "no enemy found" << endl;
+							system("Pause");
+							return;
+						}
 						enemy = foundNode->enemy;
 						gameState->setEnemy(enemy);
 						break;
@@ -278,7 +292,11 @@ void Menu::chooseOpponent()
 					{
 
 						Node* foundNode = tree->Search(4);
-						//cout << "Case 4" << endl;
+						if (foundNode == nullptr) {
+							cout << "no enemy found" << endl;
+							system("Pause");
+							return;
+						}
 						enemy = foundNode->enemy;
 						gameState->setEnemy(enemy);
 						break;
@@ -286,9 +304,13 @@ void Menu::chooseOpponent()
 					case 5: 
 					{
 						Node* foundNode = tree->Search(5);
+						if (foundNode == nullptr) {
+							cout << "no enemy found" << endl;
+							system("Pause");
+							return;
+						}
 						enemy = foundNode->enemy;
 						gameState->setEnemy(enemy);
-						//cout << "Case 5" << endl;
 						break;
 					}
 
@@ -342,44 +364,73 @@ void Menu::chooseOpponent()
 
 			switch (dragonsKilled) {
 			case 0: {
-				//cout << "Case 0" << endl;
 				Node* foundNode = tree->Search(6);
+				if (foundNode == nullptr) {
+					cout << "no enemy found" << endl;
+					system("Pause");
+					return;
+				}
 				enemy = foundNode->enemy;
+				gameState->setEnemy(enemy);
 				break;
 			}
 
 			case 1: {
-				//	cout << "Case 1" << endl;
 				Node* foundNode = tree->Search(7);
+				if (foundNode == nullptr) {
+					cout << "no enemy found" << endl;
+					system("Pause");
+					return;
+				}
 				enemy = foundNode->enemy;
+				gameState->setEnemy(enemy);
 				break;
 			}
 
 			case 2: {
 				Node* foundNode = tree->Search(8);
-				//cout << "Case 2" << endl;
+				if (foundNode == nullptr) {
+					cout << "no enemy found" << endl;
+					system("Pause");
+					return;
+				}
 				enemy = foundNode->enemy;
+				gameState->setEnemy(enemy);
 				break;
 			}
 
 			case 3: {
 				Node* foundNode = tree->Search(9);
-				//cout << "Case 3" << endl;
+				if (foundNode == nullptr) {
+					cout << "no enemy found" << endl;
+					system("Pause");
+					return;
+				}
 				enemy = foundNode->enemy;
+				gameState->setEnemy(enemy);
 				break;
 			}
 
 			case 4: {
-
 				Node* foundNode = tree->Search(10);
-				//cout << "Case 4" << endl;
+				if (foundNode == nullptr) {
+					cout << "no enemy found" << endl;
+					system("Pause");
+					return;
+				}
 				enemy = foundNode->enemy;
+				gameState->setEnemy(enemy);
 				break;
 			}
 			case 5: {
 				Node* foundNode = tree->Search(11);
+				if (foundNode == nullptr) {
+					cout << "no enemy found" << endl;
+					system("Pause");
+					return;
+				}
 				enemy = foundNode->enemy;
-				//cout << "Case 5" << endl;
+				gameState->setEnemy(enemy);
 				break;
 			}
 
@@ -393,6 +444,7 @@ void Menu::chooseOpponent()
 
 			}
 			cycle = new NightCycle();
+			gameState->setEnemy(enemy);
 			enemy->assignValues(gameState,cycle,moves);
 			gameState->playerRanBool = false;
 			cout << "-------------------------------------------------- Dragon  Selected ----------------------------------------------------" << endl;

@@ -4,21 +4,28 @@
 
 Node* Tree::Search(int key) 
 {
-    
-    if (root == nullptr)
+    Node* current = root;
+
+    while (current != nullptr)
     {
-        return nullptr;
+        if (current->data == key)
+        {
+            return current;
+        }
+
+        if (key < current->data)
+        {
+            current = current->leftChild;
+        }
+        else
+        {
+            current = current->rightChild;
+        }
     }
-    if (root->data == key)
-    {
-        return root;
-    }
-    Node* found = Search(key, root->leftChild);
-    if (found != nullptr)
-    {
-        return found;
-    }
-    return Find(key, root->rightChild);
+
+    cout << "not found node" << endl;
+    return nullptr;
+
 
 }
 
@@ -32,27 +39,27 @@ void Tree::DisplayInOrder(Node* localRoot) {
 }
 Node* Tree::rotateLeftOnce(Node* node) {
     Node* otherNode;
-    otherNode = node->leftChild;
-    node->leftChild = otherNode->rightChild;
-    otherNode->rightChild = node;
+    otherNode = node->rightChild;
+    node->rightChild = otherNode->leftChild;
+    otherNode->leftChild = node;
     node = otherNode;
     return node;
 }
 Node* Tree::rotateLeftTwice(Node* node) {
-    rotateRightOnce(node->leftChild);
-    rotateLeftOnce(node);
-    return node;
+    
+    node->leftChild = rotateLeftOnce(node->leftChild);
+    return rotateRightOnce(node);
 }
 Node* Tree::rotateRightTwice(Node* node) {
-    rotateLeftOnce(node->rightChild);
-    rotateRightOnce(node);
-    return node;
+    node->rightChild = rotateRightOnce(node->rightChild);
+    return rotateLeftOnce(node);
 }
+
 Node* Tree::rotateRightOnce(Node* node) {
     Node* otherNode;
-    otherNode = node->rightChild;
-    node->rightChild = otherNode->leftChild;
-    otherNode->leftChild = node;
+    otherNode = node->leftChild;
+    node->leftChild = otherNode->rightChild;
+    otherNode->rightChild = node;
     node = otherNode;
     return node;
 }

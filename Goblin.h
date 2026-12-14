@@ -6,11 +6,11 @@ using namespace std;
 class Goblin : public Enemy
 {
 public:
-	Goblin(int data) : Enemy(NULL, 100, 10, 100, NULL, NULL, NULL, NULL)
+	Goblin(int data) : Enemy(data, 100, 10, 100, NULL, NULL, NULL, NULL)
 	{
 	}
 	Goblin(Player* player, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves) 
-		: Enemy(NULL, 100, 10, 100, player, gameState, cycle, moves) {}
+		: Enemy(data, 100, 10, 100, player, gameState, cycle, moves) {}
 
 	~Goblin();
 	float attack(float damage) override;

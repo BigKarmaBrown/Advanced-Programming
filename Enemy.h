@@ -29,7 +29,7 @@ public:
 		this->gameState = gameState;
 		this->cycle = cycle;
 		this->moves = moves;
-		data = NULL;
+		
 	}
 
 
@@ -38,7 +38,7 @@ public:
 		gameState = nullptr;
 		cycle = nullptr;
 		moves = nullptr;
-		data = NULL;
+		data = 0;
 	};
 
 	float health = 0;
@@ -56,7 +56,7 @@ public:
 
 	 virtual void setHealth(float health);
 
-	 void setHealth(int h);
+	 
 	 float getHealth() const;
 
 	 void setPlayer(Player* player);

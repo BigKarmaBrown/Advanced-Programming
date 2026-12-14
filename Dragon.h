@@ -6,11 +6,11 @@ using namespace std;
 class Dragon : public Enemy
 {
 public:
-	Dragon(int data) : Enemy(NULL, 200, 20, 200, NULL, NULL, NULL, NULL)
+	Dragon(int data) : Enemy(data, 200, 20, 200, NULL, NULL, NULL, NULL)
 	{
 	}
 	Dragon(Player* player, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves) 
-		: Enemy(NULL, 200, 20, 200, player, gameState, cycle, moves) {}
+		: Enemy(data, 200, 20, 200, player, gameState, cycle, moves) {}
 
 	~Dragon();
 	float attack(float damage) override;
