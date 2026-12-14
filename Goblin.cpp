@@ -1,5 +1,4 @@
 #pragma once
-//#include "Goblin.h"
 #include "NightCycle.h"
 #include "Goblin.h"
 
@@ -115,8 +114,5 @@ void Goblin::heal()
 
 	}
 
-
-	//float damageBraced = player->damage / 2;
-	//cout << "Enemy braced for your hit! " << endl;
 	return;
 }

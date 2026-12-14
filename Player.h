@@ -10,26 +10,29 @@ class  Player
 private:
 	 int killed = 0;
 	 //A class stores privatised data.
-
-
-
-	 
+ 
 protected:
 	
+	float damage = 0;
+	float heavyDamage = 0;
 	Enemy* enemy;
 	 GameState* gameState;
 	 NightCycle* cycle;
 	 LinkedListMoves* moves;
-	
-	//int range = 0;
-	//int attackChance;
-	
+
+	void setHealth(float h);
+	int getHealth() const;
+	virtual float attack();
+virtual float attack(float Modifier);
+
+
+
+
 public:
-	void takeDamage(float damage);
-	void const run();
-	float brace();
-	float damage = 0;
-	float heavyDamage = 0;
+	float maxHealth = 0;
+	float health = 0;
+
+
 	Player(float damage, float health, float maxHealth, Enemy* enemy, GameState* gameState, LinkedListMoves* moves, NightCycle* cycle) 
 		: damage(damage), health(health), maxHealth(maxHealth), enemy(enemy), gameState(gameState), moves(moves), cycle(cycle) {
 		this->damage = damage;
@@ -42,18 +45,19 @@ public:
 		this->moves = moves;
 
 	}
+
+	void takeDamage(float damage);
+	void const run();
+	float brace();
+
 	//Constructors are used to instantiate objects which may require 
 	// additional data which are passed via parameters.
 
-	float maxHealth = 0;
-	float health = 0;
 	virtual GameState::battleResult takeTurn();
-	void setHealth(float h);
-	int getHealth() const;
-	virtual float attack();
+
 	//A base class has the keyword 'Virtual' which allows subclasses 
 	//to override the definition with its own meaning
-	virtual float attack(float Modifier);
+	
 	static int RunCount;
 	friend class GameState;
 	void setEnemy(Enemy* enemy);

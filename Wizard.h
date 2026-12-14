@@ -7,7 +7,7 @@
 #include <iostream>
 class Wizard : public Player
 {	
-protected:
+private:
 	bool heavyAttackedUsed = false;
 	bool hitting = false;
 public:
@@ -18,6 +18,5 @@ public:
 	//Override keyword in this subclass implements where the new meaning is defined.
 	float attack( float Modifier) override;
 	GameState::battleResult takeTurn() override;
-
 	GameState::battleResult run();
 };

@@ -8,10 +8,11 @@ using namespace std;
 #include <iostream>
 class Archer : public Player
 {
-protected:
+private:
 	bool heavyAttackedUsed = false;
 	bool hitting = false;
 public:
+
 	Archer(GameState* gameState, Enemy* enemy, LinkedListMoves* moves, NightCycle* cycle) : Player(30, 30, 30, enemy, gameState, moves, cycle) {};
 	~Archer();
 	float attack() override;

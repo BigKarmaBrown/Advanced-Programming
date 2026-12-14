@@ -58,11 +58,8 @@ float Player::brace()
 		{
 			cout << "Default case" << endl;
 			return 0;
-		}
-			
+		}	
 	}
-
-	
 }
 
 GameState::battleResult Player::takeTurn()

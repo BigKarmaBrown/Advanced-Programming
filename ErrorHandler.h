@@ -15,5 +15,17 @@ public:
     {
         return "Error: dont know whos turn";
     }
+     const char* cantShowWinnerDetails() const throw()
+    {
+        return "Error: End battle answers";
+    }
+     const char* cantDisplayPicture() const throw()
+    {
+        return "Error: Cant show enemy picture";
+    }
+     const char* cantTakeTurn() const throw()
+    {
+        return "Error: Cant take enemy turn";
+    }
 };
 

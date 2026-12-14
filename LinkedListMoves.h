@@ -20,7 +20,6 @@ struct battleMove {
 class LinkedListMoves
 {
 public:
- //battleMove** data;
 
 
     Link* first;
@@ -36,6 +35,4 @@ public:
     Link* Delete(int key);
     int Length();
 
-
-   // LinkedListMoves<Link> battleHistory;
 };

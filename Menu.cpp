@@ -1,8 +1,7 @@
 #include "Menu.h"
-
 using namespace std;
 #include <iostream>
-//#include <cctype>
+
 
 void Menu::StartMenu()
 {
@@ -148,14 +147,14 @@ void Menu::chooseOpponent()
 
 
 	while (true) {
-		//tree->root = tree->deleteNode(tree->root, tree->root->data);
+
 		if (enemy != NULL) 
 		{
 		enemy->health = enemy->maxHealth;
 		}
 		
 		player->health = player->maxHealth;
-		//GameState* gameState = new GameState(player, enemy, gameState, cycle, moves);
+
 		if (gameState->playerRanBool == true)
 		{
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -214,7 +213,7 @@ void Menu::chooseOpponent()
 			cout << "-------------------------------------------------- returning -----------------------------------------------------------" << endl;
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 			system("pause");
-			//delete player;
+
 			system("CLS");
 			
 		
@@ -316,7 +315,7 @@ void Menu::chooseOpponent()
 
 					default:
 					{
-						//cout << "Default" << endl;
+					
 						cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 						cout << "-------------------------------------------- All Goblins Defeated ------------------------------------------------------" << endl;
 						cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -324,15 +323,10 @@ void Menu::chooseOpponent()
 					}
 
 				}
-				//cout << enemy;
-				//system("Pause");
 
-
-					//new Goblin();
 				cycle = new NightCycle();
 				enemy->assignValues(gameState, cycle, moves);
-				//enemy->setCycle(cycle);
-				//enemy->setGameState(gameState);
+
 				cout << "-------------------------------------------------- Goblin  Selected ----------------------------------------------------" << endl;
 				gameState->playerRanBool = false;
 				system("pause");
@@ -340,9 +334,6 @@ void Menu::chooseOpponent()
 				GameState::battleResult result = gameState->GameStart();
 				if (result == GameState::battleResult::playerRan || result == GameState::battleResult::playerLose || result == GameState::battleResult::playerWin)
 				{
-
-					//delete enemy;
-					//enemy = nullptr;
 					//Free the allocated memory using the keyword delete. 
 					goblinsKilled++;
 					// Set the pointer to null to avoid dangling pointers.
@@ -435,7 +426,7 @@ void Menu::chooseOpponent()
 			}
 
 			default: {
-				//cout << "Default" << endl;
+			
 				cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 				cout << "-------------------------------------------- All Dragons Defeated ------------------------------------------------------" << endl;
 				cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
@@ -480,23 +471,3 @@ void Menu::setTree(Tree* tree)
 {
 	this->tree = tree;
 }
-
-//9
-//1
-//2
-//2
-//5
-//1
-//6
-//4
-//1
-//1
-//8
-//2
-//5
-//2
-//2
-//2
-//3
-//1
-//6

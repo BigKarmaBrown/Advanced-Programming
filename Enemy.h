@@ -13,13 +13,29 @@ class Enemy
 private:
 	Player* player;
 	GameState* gameState;
-	
 	LinkedListMoves* moves;
 	
 protected:
-		
-		NightCycle* cycle;
+	NightCycle* cycle;
+
+	virtual float attack(float damage) = 0;
+	void chargeAttack();
+	virtual void heal();
+	 virtual string displayName();
+	 virtual void setHealth(float health);
+	 float getHealth() const;
+
+
 public:
+
+	float health = 0;
+	float maxHealth = 0;
+	float damage = 0;
+	bool hitting = false;
+	 int data;
+
+
+
 	Enemy(int data, float health, float damage, float maxhealth, Player* player, GameState* gameState, NightCycle* cycle, LinkedListMoves* moves) 
 		:data(data), health(health), damage(damage), maxHealth(maxhealth), player(player), gameState(gameState), cycle(cycle), moves(moves) {
 		this->health = health;
@@ -30,8 +46,8 @@ public:
 		this->cycle = cycle;
 		this->moves = moves;
 		
-	}
 
+	}
 
 	Enemy() {
 		player = nullptr;
@@ -41,31 +57,14 @@ public:
 		data = 0;
 	};
 
-	float health = 0;
-	float maxHealth = 0;
-	float damage = 0;
-	bool hitting = false;
-	 
-	virtual float attack(float damage) = 0;
-	void chargeAttack();
-	virtual void heal();
+
+	void takeDamage(float damage);
+	virtual void displayPicture();
 	void taketurn();
-	 void takeDamage(float damage);
-	 virtual void displayPicture();
-	 virtual string displayName();
-
-	 virtual void setHealth(float health);
-
-	 
-	 float getHealth() const;
-
-	 void setPlayer(Player* player);
-
-	// void setCycle(NightCycle* cycle);
-	 //void setGameState(GameState* gameState);
+     void setPlayer(Player* player);
 	 void assignValues(GameState* gameState, NightCycle* cycle, LinkedListMoves* moves);
 
 
 
-	 int data;
+
 };

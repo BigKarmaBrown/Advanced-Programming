@@ -104,7 +104,6 @@ GameState::battleResult Wizard::takeTurn()
 			};
 			Link* link = new Link(newMove);
 			moves->Insert(link);
-			//tree->battleHistory->Insert(newMove);
 			hitting = false;
 			gameState->totalTurns++;
 			return GameState::battleResult::playerMidFight;
@@ -119,8 +118,6 @@ GameState::battleResult Wizard::takeTurn()
 			};
 			Link* link = new Link(newMove);
 			moves->Insert(link);
-			//	tree->battleHistory->Insert(newMove);
-				//tree->Insert(*newMove, newMove->turnNum);
 			hitting = false;
 			gameState->totalTurns++;
 			return GameState::battleResult::playerMidFight;
@@ -133,8 +130,6 @@ GameState::battleResult Wizard::takeTurn()
 			};
 			Link* link = new Link(newMove);
 			moves->Insert(link);
-			//tree->battleHistory->Insert(newMove);
-			//tree->Insert(*newMove, newMove->turnNum);
 			gameState->totalTurns++;
 			return GameState::battleResult::playerMidFight;
 		}
@@ -146,7 +141,6 @@ GameState::battleResult Wizard::takeTurn()
 			cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 			system("Pause");
 			gameState->totalTurns++;
-			//tree->battleHistory->~PriorityQueue();
 			moves->~LinkedListMoves();
 			return GameState::battleResult::playerRan;
 		}
@@ -161,11 +155,7 @@ GameState::battleResult Wizard::takeTurn()
 	}
 }
 GameState::battleResult  Wizard::run() {
-	//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-	//cout << "------------------------------------------------ Wizard Ran from Fight -------------------------------------------------" << endl;
-	//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	heavyAttackedUsed = false;
-	//health = maxHealth;
 	gameState->playerRan;
 	return GameState::battleResult::playerRan;
 }

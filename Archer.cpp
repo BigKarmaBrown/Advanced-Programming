@@ -70,9 +70,7 @@ GameState::battleResult  Archer::run() {
 	cout << "------------------------------------------------ Archer Ran from Fight -------------------------------------------------" << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	heavyAttackedUsed = false;
-	//health = maxHealth;
 	gameState->playerRan;
-	
 	return GameState::battleResult::playerRan;
 }
 GameState::battleResult Archer::takeTurn() {
@@ -100,8 +98,6 @@ GameState::battleResult Archer::takeTurn() {
 		Link* link = new Link(newMove);
 		moves->Insert(link);
 
-		//moves->battleHistory->Insert(newMove);
-		//moves->Insert(*newMove, newMove->turnNum);
 		hitting = false;
 		gameState->totalTurns++;
 		return GameState::battleResult::playerMidFight;
@@ -115,8 +111,7 @@ GameState::battleResult Archer::takeTurn() {
 		};
 		Link* link = new Link(newMove);
 		moves->Insert(link);
-		//moves->battleHistory->Insert(newMove);
-		//moves->Insert(*newMove, newMove->turnNum);
+
 		hitting = false;
 		gameState->totalTurns++;
 		return GameState::battleResult::playerMidFight;
@@ -129,20 +124,15 @@ GameState::battleResult Archer::takeTurn() {
 		};
 		Link* link = new Link(newMove);
 		moves->Insert(link);
-		//moves->battleHistory->Insert(newMove);
+
 		gameState->totalTurns++;
 		return GameState::battleResult::playerMidFight;
 	}
 	else if (input == "4" || input == "Run" || input == "run" || input == "4: Run")
 	{
 		run();
-		//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-		//cout << "-------------------------------------------------- Archer ran from the fight -------------------------------------------" << endl;
-		//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 		system("Pause");
 		moves->~LinkedListMoves();
-		//moves->battleHistory->			NEED TO ADD A DELTE
-
 		return GameState::battleResult::playerRan;
 	}
 	else {

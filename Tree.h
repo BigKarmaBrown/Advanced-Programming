@@ -14,19 +14,17 @@ private:
 
 
 public:
-
-
     Node* root;
+
     Tree() : root(nullptr) {
     
     };
- 
+
+
     Node* Search(int key);
     void DisplayInOrder(Node* localRoot);
-
     int Height(Node* node); 
     Node* Insert(int data, Node* enemy, Enemy* e);
-
     Node* deleteNode(Node* root, int id);
 
 };

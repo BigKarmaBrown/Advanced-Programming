@@ -79,7 +79,7 @@ GameState::battleResult  Barbarian::run() {
 	cout << "------------------------------------------------ Barbarian Ran from Fight -------------------------------------------------" << endl;
 	cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 	heavyAttackedUsed = false;
-	//health = maxHealth;
+
 	gameState->playerRan;
 
 	return GameState::battleResult::playerRan;
@@ -112,7 +112,6 @@ GameState::battleResult Barbarian::takeTurn()
 
 			Link* link = new Link(newMove);
 			moves->Insert(link);
-			//tree->battleHistory->Insert(newMove);
 			hitting = false;
 			gameState->totalTurns++;
 			return GameState::battleResult::playerMidFight;
@@ -126,8 +125,6 @@ GameState::battleResult Barbarian::takeTurn()
 			};
 			Link* link = new Link(newMove);
 			moves->Insert(link);
-			//tree->battleHistory->Insert(newMove);
-			//tree->Insert(*newMove, newMove->turnNum);
 			hitting = false;
 			gameState->totalTurns++;
 			return GameState::battleResult::playerMidFight;
@@ -140,21 +137,14 @@ GameState::battleResult Barbarian::takeTurn()
 			};
 			Link* link = new Link(newMove);
 			moves->Insert(link);
-			//tree->battleHistory->Insert(newMove);
-			//tree->Insert(*newMove, newMove->turnNum);
 			gameState->totalTurns++;
 			return GameState::battleResult::playerMidFight;
 		}
 		else if (input == "4" || input == "Run" || input == "run" || input == "4: Run")
 		{
 			run();
-			//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
-			//cout << "------------------------------------------------ Barbarain ran from the fight ------------------------------------------" << endl;
-			//cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
 			system("Pause");
 			moves->~LinkedListMoves();
-			//tree->battleHistory->~PriorityQueue();
-
 			return GameState::battleResult::playerRan;
 		}
 		else {

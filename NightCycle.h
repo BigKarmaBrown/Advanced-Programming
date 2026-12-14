@@ -5,10 +5,10 @@ using namespace std;
 class NightCycle
 {
 protected:
-	int night;
+	
 public:
 	NightCycle(int night = 0) : night(night){}
-
+	int night;
 	NightCycle operator+(int value);
 	//Within the class stating that if objects have a specified operator, 
 	// which data to change. 

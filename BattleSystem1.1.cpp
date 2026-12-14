@@ -52,14 +52,6 @@ static void seedTree() {
     tree->root = tree->Insert(11, tree->root, dragon5);
 
 
-    cout << "tree item found:" << tree->Search(0) << endl;;
-    cout << "tree item found:" << tree->Search(1) << endl;;
-    cout << "tree item found:" << tree->Search(2) << endl;;
-    cout << "tree item found:" << tree->Search(3) << endl;;
-    cout << "tree item found:" << tree->Search(8) << endl;;
-    cout << "tree item found:" << tree->Search(11) << endl;;
-    system("Pause");
-
 }
 
 int main()
@@ -77,8 +69,6 @@ int main()
     LinkedListMoves* moves = new LinkedListMoves;
 
     GameState* gameState = new GameState(player, enemy, cycle, moves);
-    
-   
     
     Menu* menu = new Menu(player, enemy, gameState, cycle, moves, tree);
     menu->StartMenu();

@@ -2,7 +2,6 @@
 #include "Player.h"
 #include "GameState.h"
 #include "NightCycle.h"
-//#include "LinkedListMoves.h"
 #include "LinkedListMoves.h"
 using namespace std;
 
@@ -31,7 +30,6 @@ void Enemy::taketurn()
 	switch (randomNumber)
 	{
 	case 0: {
-	//	enemy->attack(enemy->damage, player, cycle);
 		float damageTemp = attack(damage);
 		player->takeDamage(damageTemp);
 
@@ -40,7 +38,6 @@ void Enemy::taketurn()
 		};
 		Link* link = new Link(newMove);
 		moves->Insert(link);
-		//tree->battleHistory->Insert(newMove);
 		hitting = false;
 		gameState->totalTurns++;
 		return;
@@ -54,7 +51,6 @@ void Enemy::taketurn()
 		};
 		Link* link = new Link(newMove);
 		moves->Insert(link);
-		//tree->battleHistory->Insert(newMove);
 		hitting = false;
 		gameState->totalTurns++;
 		return;
@@ -67,7 +63,6 @@ void Enemy::taketurn()
 		};
 		Link* link = new Link(newMove);
 		moves->Insert(link);
-		//tree->battleHistory->Insert(newMove);
 		hitting = false;
 		gameState->totalTurns++;
 		return;
@@ -104,20 +99,9 @@ float Enemy::getHealth() const
 void Enemy::setPlayer(Player* player) {
 	this->player = player;
 }
-//void Enemy::setCycle(NightCycle* cycle) {
-//	this->cycle = cycle;
-//}
-//void Enemy::setGameState(GameState* gameState) {
-//	this->gameState = gameState;
-//}
+
 void Enemy::assignValues(GameState* gameState, NightCycle* cycle, LinkedListMoves* moves) {
 	this->cycle = cycle;
 	this->gameState = gameState;
 	this->moves = moves;
   }
-//
-//float Enemy::calcDamage(float damage)
-//{
-//	float tots = damage - defense;
-//	tots *
-//}

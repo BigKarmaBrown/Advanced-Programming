@@ -110,8 +110,10 @@ void Dragon::heal()
 
 	}
 
-
-	//float damageBraced = player->damage / 2;
-	//cout << "Enemy braced for your hit! " << endl;
 	return;
 }
+void Dragon::setHealth(float health)
+{
+	health = health;
+}
+

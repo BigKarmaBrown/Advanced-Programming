@@ -1,8 +1,5 @@
-
 #pragma once
 #include "Enemy.h"
-//#include "PriorityQueue.h"
-
 using namespace std;
 #include <iostream>
 class Player;
@@ -14,26 +11,14 @@ class GameState
 {
 private:
 	LinkedListMoves* moves;
-	
-	//GameState* gameState;
 	NightCycle* cycle;
-
-protected:
+	void displayWinner();
+	void displayDead();
+	static void showTurn(int turn);
+	void DisplayBattleHistory();
 
 public:
-	Player* player;
-	Enemy* enemy;
-	int totalTurns = 0;
-	bool playersTurn = false;
-	bool playerRanBool = false;
 
-	enum battleResult {
-		playerWin, playerLose, playerRan, playerMidFight, playerNotInFight
-	};
-	static int AccountTurns;
-	//static data defined in a class
-	battleResult GameStart();
-	void displayWinner();
 	GameState(Player* player, Enemy* enemy,  NightCycle* cycle, LinkedListMoves* moves): player(player), enemy(enemy),  cycle(cycle), moves(moves) {
 		this->player = player;
 		this->enemy = enemy;
@@ -43,15 +28,29 @@ public:
 		battleResult::playerNotInFight;
 
 	};;
-	//friend void displayDead(Player player);
-	void displayDead();
-	static void showTurn(int turn);
-	void DisplayBattleHistory();
-	void setEnemy(Enemy* enemy);
-	void setPlayer(Player* player);
+
+
+	Player* player;
+	Enemy* enemy;
+	int totalTurns = 0;
+	bool playersTurn = false;
+	bool playerRanBool = false;
+	static int AccountTurns;
+	//static data defined in a class
+
 	enum Move {
 		attack, heavyAttack, run, brace
 	};
+	enum battleResult {
+		playerWin, playerLose, playerRan, playerMidFight, playerNotInFight
+	};
+
+
+	battleResult GameStart();
+	void setEnemy(Enemy* enemy);
+	void setPlayer(Player* player);
+
+
 
 };
 	
