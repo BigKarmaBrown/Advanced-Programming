@@ -45,14 +45,13 @@ public:
 		this->moves = moves;
 
 	}
+//Constructors are used to instantiate objects which may require 
+	// additional data which are passed via parameters.
+	//It is used to initalise data and set up states 
 
 	void takeDamage(float damage);
 	void const run();
 	float brace();
-
-	//Constructors are used to instantiate objects which may require 
-	// additional data which are passed via parameters.
-
 	virtual GameState::battleResult takeTurn();
 
 	//A base class has the keyword 'Virtual' which allows subclasses 

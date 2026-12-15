@@ -59,6 +59,9 @@ int main()
 
     Enemy* enemy = NULL;
     Player* player = NULL;
+    //Constructing an empty player pointer 
+    // which is defined y player type (shown in Figure 3)
+
     //A pointer is defined. 
    // Which can only be passed in information of a specified type. e
     NightCycle* cycle = new NightCycle();
@@ -71,6 +74,7 @@ int main()
     GameState* gameState = new GameState(player, enemy, cycle, moves);
     
     Menu* menu = new Menu(player, enemy, gameState, cycle, moves, tree);
+    //menu game object made which passes player paramter into constructor 
     menu->StartMenu();
 
 

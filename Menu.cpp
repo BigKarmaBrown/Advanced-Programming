@@ -81,6 +81,7 @@ void Menu::characterSelection()
 		else if (choice == "2" || choice == "Wiz" || choice == "Wizard" || choice == "2: Wizard" || choice == "wiz" || choice == "wizard")
 		{
 			player = new Wizard(gameState, enemy, moves, cycle);
+			//pointer defintion of type wizard from player in main
 			cout << "-------------------------------------------------- Wizard  Selected ----------------------------------------------------" << endl;
 			gameState->setPlayer(player);
 			system("pause");
@@ -310,6 +311,8 @@ void Menu::chooseOpponent()
 						}
 						enemy = foundNode->enemy;
 						gameState->setEnemy(enemy);
+						//Setting current enemy before the game which is taking up memory
+						
 						break;
 					}
 
